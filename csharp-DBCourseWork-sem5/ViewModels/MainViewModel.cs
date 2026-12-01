@@ -15,7 +15,7 @@ namespace csharp_DBCourseWork_sem5.ViewModels
         private static readonly HashSet<string> ReferenceTableNames = new(StringComparer.OrdinalIgnoreCase)
         {
             "city", "street", "position", "profession", "department",
-            "specialty", "qualification", "bank", "publisher", "author"
+            "specialty", "qualification", "author_book", "publisher_book"
         };
 
         private readonly ITableCatalogRepository _catalog;

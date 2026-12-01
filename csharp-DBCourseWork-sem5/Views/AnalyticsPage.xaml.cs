@@ -19,6 +19,7 @@ namespace csharp_DBCourseWork_sem5.Pages
                 _initialized = true;
                 vm.InitializeCommand.Execute(null);
             };
+                
         }
     }
 }

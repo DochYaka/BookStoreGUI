@@ -17,6 +17,9 @@
 
     <Window.Resources>
         <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+        <Style x:Key="TableMenuItemStyle" TargetType="MenuItem">
+            <EventSetter Event="Click" Handler="MenuItem_Click"/>
+        </Style>
     </Window.Resources>
 
     <Grid>
@@ -26,7 +29,7 @@
             <ColumnDefinition Width="*" MinWidth="200"/>
         </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
-            <RowDefinition Height="40"/>
+            <RowDefinition Height="70"/>
             <RowDefinition Height="*" MinHeight="80"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*" MinHeight="120"/>
@@ -52,10 +55,6 @@
                 <!-- Кнопка "Выполнить" -->
                 <Button Grid.Row="0" Content="▶" Style="{StaticResource SubMenuButton}" Width="30" Height="30" Margin="3" 
                         Command="{Binding RunCommand}" ToolTip="Запустить скрипт F5"/>
-
-                <!-- Окно аналитики -->
-                <Button Grid.Row="0" Tag="Аналитика" Content="Аналитика" Style="{StaticResource SubMenuButton}" Width="130" Margin="3"
-                        Click="OpenPage_Click" ToolTip="Открыть раздел"/>
 
                 <Button Content="3 Запроса" Style="{StaticResource SubMenuButton}" Width="120" Height="30" Margin="3" Click="InputRequest_Click"/>
             </StackPanel>
@@ -171,29 +170,43 @@
 
         </TabControl>
 
-        <!-- Верхняя панель -->
-        <Rectangle Fill="{DynamicResource TopBarBackground}" Width="auto" Height="40" Grid.ColumnSpan="3" Grid.Row="0"/>
+        <DockPanel Background="Black" Height="70" Grid.ColumnSpan="3" Grid.Row="0">
+            <Button DockPanel.Dock="Top" Content="x" Foreground="{DynamicResource WindowText}" ToolTip="Закрыть" HorizontalAlignment="Right"
+                Background="Transparent" BorderThickness="0" Click="Close_Click" IsCancel="True" Margin="2" Padding="10,3,10,5" Height="48"/>
 
-        <StackPanel Orientation="Horizontal" Grid.Column="1" Grid.ColumnSpan="2" Width="auto" HorizontalAlignment="Right">
-            <Label Content="⚙" Foreground="{DynamicResource WindowText}" Width="40" Margin="2" Padding="4,4,5,5" MouseLeftButtonDown="OpenSettings_Click"/>
+            <Menu DockPanel.Dock="Bottom" Grid.ColumnSpan="3" Grid.Row="0" Height="20">
+                <MenuItem Header="Справочники" ItemsSource="{Binding ReferenceTablses}"
+              ItemContainerStyle="{StaticResource TableMenuItemStyle}">
+                    <MenuItem.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding DisplayName}"/>
+                        </DataTemplate>
+                    </MenuItem.ItemTemplate>
+                </MenuItem>
 
-            <Label Content="?" Foreground="{DynamicResource WindowText}" Width="40" ToolTip="Справка" Cursor="Help" 
-                   HorizontalContentAlignment="Center" Margin="2">
-                <Label.ContextMenu>
-                    <ContextMenu>
-                        <MenuItem Header="Руководство пользователя" Click="OpenPage_Click"/>
-                        <MenuItem Header="О программе" Click="OpenPage_Click"/>
-                    </ContextMenu>
-                </Label.ContextMenu>
-            </Label>
+                <MenuItem Header="Таблицы" ItemsSource="{Binding OtherTables}"
+              ItemContainerStyle="{StaticResource TableMenuItemStyle}">
+                    <MenuItem.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding DisplayName}"/>
+                        </DataTemplate>
+                    </MenuItem.ItemTemplate>
+                </MenuItem>
 
-            <Button Content="x" Foreground="{DynamicResource WindowText}" ToolTip="Закрыть" Width="40" HorizontalContentAlignment="Center"
-                    Background="Transparent" BorderThickness="0" Click="Close_Click" IsCancel="True" Margin="2" Padding="10,3,10,5"/>
-        </StackPanel>
+                <MenuItem Header="Разное">
+                    <MenuItem Header="Запросы" Click="InputRequest_Click"/>
+                    <MenuItem Header="Настройки" Click="OpenSettings_Click"/>
+                </MenuItem>
+
+                <MenuItem Header="Аналитика" Tag="Аналитика" Name="AnalyticsMenuItem" Click="OpenAnalytics_Click"/>
+                <MenuItem Header="Справка"/>
+            </Menu>
+        </DockPanel>
 
         <Frame Grid.Row="1" Grid.RowSpan="3" Grid.ColumnSpan="3" Name="fmPage" 
-               NavigationUIVisibility="Hidden" Visibility="Collapsed" Panel.ZIndex="2"
+               NavigationUIVisibility="Hidden" Visibility="Collapsed" Panel.ZIndex="3"
                Background="{DynamicResource MainBackground}"/>
+
 
         <TreeView Grid.Row="1" Grid.RowSpan="3" Grid.Column="0" 
           BorderThickness="0" Background="{DynamicResource MainBackground}" Foreground="{DynamicResource WindowText}"

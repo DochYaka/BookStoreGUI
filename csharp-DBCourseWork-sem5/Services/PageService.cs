@@ -15,7 +15,7 @@ namespace csharp_DBCourseWork_sem5.Services
         {
             ["Руководство пользователя"] = typeof(UserManualPage),
             ["О программе"] = typeof(AboutPage),
-            ["Аналитика"] = typeof(AnalyticsPage),
+            //["Аналитика"] = typeof(AnalyticsPage),
         };
 
         private readonly IServiceProvider _provider;

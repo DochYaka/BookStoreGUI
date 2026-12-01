@@ -102,7 +102,6 @@ namespace csharp_DBCourseWork_sem5.Services
 
                     string expr = reader.GetString(1);
 
-                    // nextval(...) нельзя вычислять «для показа»: каждый вызов расходует значение последовательности
                     if (string.IsNullOrEmpty(expr) || expr.Contains("nextval(", StringComparison.OrdinalIgnoreCase))
                         continue;
 

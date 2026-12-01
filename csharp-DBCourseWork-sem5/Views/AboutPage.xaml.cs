@@ -53,7 +53,7 @@ namespace csharp_DBCourseWork_sem5
             doc.Blocks.Add(NormalText("1.0"));
 
             doc.Blocks.Add(BoldText("Разработчик:"));
-            doc.Blocks.Add(NormalText("Киселев Д. С., DeepSeek, Claude"));
+            doc.Blocks.Add(NormalText("Киселев Д. С."));
 
             doc.Blocks.Add(BoldText("Год разработки:"));
             doc.Blocks.Add(NormalText("2024"));

@@ -2,6 +2,7 @@
 using csharp_DBCourseWork_sem5.Services;
 using csharp_DBCourseWork_sem5.Services.Tables;
 using csharp_DBCourseWork_sem5.ViewModels;
+using csharp_DBCourseWork_sem5.Views;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Documents;
@@ -11,12 +12,15 @@ namespace csharp_DBCourseWork_sem5
     public partial class MainWindow : Window
     {
         private readonly IPageService _pages;
+        private readonly INavigationService _navigation;
+        private AnalyticsWindow? _analyticsWindow;
 
         public MainWindow(MainViewModel vm, INavigationService navigation, IPageService pages)
         {
             InitializeComponent();
 
             _pages = pages;
+            _navigation = navigation;
 
             DataContext = vm;
 
@@ -48,6 +52,37 @@ namespace csharp_DBCourseWork_sem5
             if (DataContext is MainViewModel vm && e.NewValue is TableInfo selectedTable)
                 vm.SelectedTable = selectedTable;
         }
+
+        private void MenuItem_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is MenuItem { DataContext: TableInfo selectedTable } && DataContext is MainViewModel vm)
+                vm.SelectedTable = selectedTable;
+        }
+
+        
+
+        private void OpenAnalytics_Click(object sender, RoutedEventArgs e)
+        {
+            if (_analyticsWindow != null)
+            {
+                _analyticsWindow.Activate();
+                return;
+            }
+
+            _analyticsWindow = _navigation.ShowAnalytics();
+            _analyticsWindow.Closed += AnalyticsWindow_Closed;
+            AnalyticsMenuItem.IsEnabled = false;
+        }
+
+        private void AnalyticsWindow_Closed(object? sender, EventArgs e)
+        {
+            if (_analyticsWindow != null)
+                _analyticsWindow.Closed -= AnalyticsWindow_Closed;
+
+            _analyticsWindow = null;
+            AnalyticsMenuItem.IsEnabled = true;
+        }
+
 
         private void rtbRawSql_TextChanged(object sender, TextChangedEventArgs e)
         {

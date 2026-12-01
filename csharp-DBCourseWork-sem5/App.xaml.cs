@@ -6,6 +6,7 @@ using csharp_DBCourseWork_sem5.Services;
 using csharp_DBCourseWork_sem5.Services.Tables;
 using csharp_DBCourseWork_sem5.Services.Themes;
 using csharp_DBCourseWork_sem5.ViewModels;
+using csharp_DBCourseWork_sem5.Views;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using System.Windows;
@@ -98,7 +99,7 @@ namespace csharp_DBCourseWork_sem5
             services.AddTransient<MainWindow>();
             services.AddTransient<UserManualPage>();
             services.AddTransient<AboutPage>();
-            services.AddTransient<AnalyticsPage>();
+            services.AddTransient<AnalyticsWindow>();
             services.AddTransient<AnalyticsViewModel>();
             services.AddTransient<ChangePasswordWindow>();
         }
