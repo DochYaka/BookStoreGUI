@@ -23,60 +23,37 @@
     </Window.Resources>
 
     <Grid>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="220" MinWidth="150"/>
-            <ColumnDefinition Width="Auto"/>
-            <ColumnDefinition Width="*" MinWidth="200"/>
-        </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
-            <RowDefinition Height="70"/>
+            <RowDefinition Height="55"/>
             <RowDefinition Height="*" MinHeight="80"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*" MinHeight="120"/>
         </Grid.RowDefinitions>
 
-        <!-- Разделители -->
-        <GridSplitter Grid.Column="1" Grid.RowSpan="4" Width="6" 
-            HorizontalAlignment="Center" VerticalAlignment="Stretch" 
-            ResizeDirection="Columns" ResizeBehavior="PreviousAndNext" 
-            Background="{DynamicResource SplitterBackground}" Cursor="SizeWE"/>
-
-        <GridSplitter Grid.Column="2" Grid.Row="2" Height="6" 
+        <!-- Разделитель -->
+        <GridSplitter Grid.Row="2" Height="6" 
             HorizontalAlignment="Stretch" VerticalAlignment="Center" 
             ResizeDirection="Rows" ResizeBehavior="PreviousAndNext" 
             Background="{DynamicResource SplitterBackground}" Cursor="SizeNS"/>
 
-        <Grid Grid.Column="2" Grid.Row="1" Background="{DynamicResource PanelBackground}">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="*"/>
-            </Grid.RowDefinitions>
-            <StackPanel Orientation="Horizontal">
-                <!-- Кнопка "Выполнить" -->
-                <Button Grid.Row="0" Content="▶" Style="{StaticResource SubMenuButton}" Width="30" Height="30" Margin="3" 
-                        Command="{Binding RunCommand}" ToolTip="Запустить скрипт F5"/>
+        <!-- Поле ввода SQL -->
+        <Border Grid.Row="1" Background="{DynamicResource SqlEditorBackground}">
+            <RichTextBox x:Name="rtbRawSql" 
+                    Style="{DynamicResource SqlRichTextBox}"
+                    AcceptsReturn="True" VerticalScrollBarVisibility="Auto"
+                    TextChanged="rtbRawSql_TextChanged">
+                <RichTextBox.Resources>
+                    <Style TargetType="Paragraph">
+                        <Setter Property="LineHeight" Value="20"/>
+                        <Setter Property="Margin" Value="0,0,0,5"/>
+                    </Style>
+                </RichTextBox.Resources>
+            </RichTextBox>
+        </Border>
 
-                <Button Content="3 Запроса" Style="{StaticResource SubMenuButton}" Width="120" Height="30" Margin="3" Click="InputRequest_Click"/>
-            </StackPanel>
-
-            <!-- Поле ввода SQL -->
-            <Border Grid.Row="1" Background="{DynamicResource SqlEditorBackground}">
-                <RichTextBox x:Name="rtbRawSql" 
-                     Style="{DynamicResource SqlRichTextBox}"
-                     AcceptsReturn="True" VerticalScrollBarVisibility="Auto"
-                     TextChanged="rtbRawSql_TextChanged">
-                    <RichTextBox.Resources>
-                        <Style TargetType="Paragraph">
-                            <Setter Property="LineHeight" Value="20"/>
-                            <Setter Property="Margin" Value="0,0,0,5"/>
-                        </Style>
-                    </RichTextBox.Resources>
-                </RichTextBox>
-            </Border>
-        </Grid>
 
         <!--- Нижняя панель с кнопками и DataGrid -->
-        <TabControl x:Name="tcOutput" Grid.Column="2" Grid.Row="3"
+        <TabControl x:Name="tcOutput" Grid.Row="3"
             Style="{DynamicResource MainTabControl}">
 
             <!-- Панель DataOutput-->
@@ -170,13 +147,13 @@
 
         </TabControl>
 
-        <DockPanel Background="Black" Height="70" Grid.ColumnSpan="3" Grid.Row="0">
+        <DockPanel Background="Black" Height="55" Grid.Row="0">
             <Button DockPanel.Dock="Top" Content="x" Foreground="{DynamicResource WindowText}" ToolTip="Закрыть" HorizontalAlignment="Right"
-                Background="Transparent" BorderThickness="0" Click="Close_Click" IsCancel="True" Margin="2" Padding="10,3,10,5" Height="48"/>
+                Background="Transparent" BorderThickness="0" Click="Close_Click" IsCancel="True" Height="35"/>
 
-            <Menu DockPanel.Dock="Bottom" Grid.ColumnSpan="3" Grid.Row="0" Height="20">
-                <MenuItem Header="Справочники" ItemsSource="{Binding ReferenceTablses}"
-              ItemContainerStyle="{StaticResource TableMenuItemStyle}">
+            <Menu DockPanel.Dock="Bottom" Grid.Row="0" Height="20">
+                <MenuItem Header="Справочники" ItemsSource="{Binding ReferenceTables}"
+                    ItemContainerStyle="{StaticResource TableMenuItemStyle}">
                     <MenuItem.ItemTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding DisplayName}"/>
@@ -185,7 +162,7 @@
                 </MenuItem>
 
                 <MenuItem Header="Таблицы" ItemsSource="{Binding OtherTables}"
-              ItemContainerStyle="{StaticResource TableMenuItemStyle}">
+                    ItemContainerStyle="{StaticResource TableMenuItemStyle}">
                     <MenuItem.ItemTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding DisplayName}"/>
@@ -200,46 +177,12 @@
 
                 <MenuItem Header="Аналитика" Tag="Аналитика" Name="AnalyticsMenuItem" Click="OpenAnalytics_Click"/>
                 <MenuItem Header="Справка"/>
+                <MenuItem Header="Выполнить" Margin="1" Command="{Binding RunCommand}"/>
             </Menu>
         </DockPanel>
 
-        <Frame Grid.Row="1" Grid.RowSpan="3" Grid.ColumnSpan="3" Name="fmPage" 
+        <Frame Grid.Row="1" Grid.RowSpan="3" Name="fmPage" 
                NavigationUIVisibility="Hidden" Visibility="Collapsed" Panel.ZIndex="3"
                Background="{DynamicResource MainBackground}"/>
-
-
-        <TreeView Grid.Row="1" Grid.RowSpan="3" Grid.Column="0" 
-          BorderThickness="0" Background="{DynamicResource MainBackground}" Foreground="{DynamicResource WindowText}"
-          FontSize="14" SelectedItemChanged="TreeView_SelectedItemChanged">
-
-            <TreeViewItem IsExpanded="True">
-                <TreeViewItem.Header>
-                    <TextBlock Text="Справочники" Style="{StaticResource TreeGroupHeader}"/>
-                </TreeViewItem.Header>
-                <TreeViewItem.ItemsSource>
-                    <Binding Path="ReferenceTables"/>
-                </TreeViewItem.ItemsSource>
-                <TreeViewItem.ItemTemplate>
-                    <DataTemplate>
-                        <TextBlock Text="{Binding DisplayName}" Margin="5,2,0,2"/>
-                    </DataTemplate>
-                </TreeViewItem.ItemTemplate>
-            </TreeViewItem>
-
-            <TreeViewItem IsExpanded="True">
-                <TreeViewItem.Header>
-                    <TextBlock Text="Рабочие данные" Style="{StaticResource TreeGroupHeader}"/>
-                </TreeViewItem.Header>
-                <TreeViewItem.ItemsSource>
-                    <Binding Path="OtherTables"/>
-                </TreeViewItem.ItemsSource>
-                <TreeViewItem.ItemTemplate>
-                    <DataTemplate>
-                        <TextBlock Text="{Binding DisplayName}" Margin="5,2,0,2"/>
-                    </DataTemplate>
-                </TreeViewItem.ItemTemplate>
-            </TreeViewItem>
-
-        </TreeView>
     </Grid>
 </Window>
