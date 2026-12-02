@@ -7,7 +7,7 @@
         xmlns:vm="clr-namespace:csharp_DBCourseWork_sem5.ViewModels"
         mc:Ignorable="d"
         d:DataContext="{d:DesignInstance Type=vm:MainViewModel}"
-        Title="MainWindow" Height="650" Width="1000" WindowStyle="None"
+        Title="Книжный магазин" Height="650" Width="1000"
         FontFamily="Bahnschrift" FontSize="25" WindowStartupLocation="CenterScreen" ResizeMode="NoResize"
         Background="{DynamicResource MainBackground}">
 
@@ -17,28 +17,27 @@
 
     <Window.Resources>
         <BooleanToVisibilityConverter x:Key="BoolToVis"/>
-        <Style x:Key="TableMenuItemStyle" TargetType="MenuItem">
+        
+        <Style x:Key="TableMenuItemStyle" TargetType="MenuItem" BasedOn="{StaticResource SubMenuItem}">
             <EventSetter Event="Click" Handler="MenuItem_Click"/>
         </Style>
     </Window.Resources>
 
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="55"/>
+            <RowDefinition Height="65"/>
             <RowDefinition Height="*" MinHeight="80"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*" MinHeight="120"/>
         </Grid.RowDefinitions>
 
-        <!-- Разделитель -->
-        <GridSplitter Grid.Row="2" Height="6" 
-            HorizontalAlignment="Stretch" VerticalAlignment="Center" 
-            ResizeDirection="Rows" ResizeBehavior="PreviousAndNext" 
+        <GridSplitter Grid.Row="2" Height="6"
+            HorizontalAlignment="Stretch" VerticalAlignment="Center"
+            ResizeDirection="Rows" ResizeBehavior="PreviousAndNext"
             Background="{DynamicResource SplitterBackground}" Cursor="SizeNS"/>
 
-        <!-- Поле ввода SQL -->
         <Border Grid.Row="1" Background="{DynamicResource SqlEditorBackground}">
-            <RichTextBox x:Name="rtbRawSql" 
+            <RichTextBox x:Name="rtbRawSql"
                     Style="{DynamicResource SqlRichTextBox}"
                     AcceptsReturn="True" VerticalScrollBarVisibility="Auto"
                     TextChanged="rtbRawSql_TextChanged">
@@ -51,12 +50,9 @@
             </RichTextBox>
         </Border>
 
-
-        <!--- Нижняя панель с кнопками и DataGrid -->
         <TabControl x:Name="tcOutput" Grid.Row="3"
             Style="{DynamicResource MainTabControl}">
 
-            <!-- Панель DataOutput-->
             <TabItem Header="DataOutput">
                 <Grid>
                     <Grid.RowDefinitions>
@@ -64,68 +60,69 @@
                         <RowDefinition Height="*"/>
                     </Grid.RowDefinitions>
 
-                    <StackPanel Grid.Row="0" Orientation="Horizontal" Background="{DynamicResource MainBackground}" Margin="5,0,0,0" Grid.ColumnSpan="2">
-                        <!-- Режим редактирования -->
+                    <StackPanel Grid.Row="0" Orientation="Horizontal"
+                                Background="{DynamicResource TopBarBackground}"
+                                Margin="5,0,0,0" Grid.ColumnSpan="2">
                         <Button Width="30" Height="30" Margin="2" BorderThickness="0" Content="✎"
                             Command="{Binding ToggleEditCommand}"
                             Style="{StaticResource SubMenuButton}" ToolTip="Режим редактирования"/>
 
-                        <!-- Добавить строку -->
-                        <Button Width="30" Height="30" Margin="2" BorderThickness="0" 
-                                Command="{Binding AddNewRowCommand}" Visibility="{Binding IsEditMode, Converter={StaticResource BoolToVis}}"
+                        <Button Width="30" Height="30" Margin="2" BorderThickness="0"
+                                Command="{Binding AddNewRowCommand}"
+                                Visibility="{Binding IsEditMode, Converter={StaticResource BoolToVis}}"
                                 Style="{StaticResource SubMenuButton}" ToolTip="Добавить строку">
                             <TextBlock Text="+" FontSize="20" Foreground="{DynamicResource WindowText}"/>
                         </Button>
 
-                        <!-- Сохранить изменения -->
                         <Button Width="30" Height="30" Margin="2" BorderThickness="0" Content="💾"
                             Command="{Binding SaveChangesCommand}" Click="Save_Click"
                             Visibility="{Binding IsEditMode, Converter={StaticResource BoolToVis}}"
                             Style="{StaticResource SubMenuButton}" ToolTip="Сохранить изменения"/>
 
-                        <!-- Удалить -->
                         <Button Width="30" Height="30" Margin="2" BorderThickness="0" Content="🗑"
                             Command="{Binding DeleteRowsCommand}"
                             Visibility="{Binding IsEditMode, Converter={StaticResource BoolToVis}}"
                             Style="{StaticResource SubMenuButton}" ToolTip="Удалить выбранные строки"/>
 
-                        <!-- Кнопка поиска -->
-                        <Button Width="30" Height="30" Margin="2" BorderThickness="0" Content="🔍" Command="{Binding SearchCommand}"
+                        <Button Width="30" Height="30" Margin="2" BorderThickness="0" Content="🔍"
+                                Command="{Binding SearchCommand}"
                                 Style="{StaticResource SubMenuButton}" ToolTip="Поиск"/>
 
-                        <!-- Поле поиска -->
                         <Grid>
-                            <TextBox Visibility="Visible" Width="100" Height="25" BorderThickness="0.5" Background="Transparent" Foreground="{DynamicResource WindowText}"
-                                     Margin="2" Padding="3" FontSize="15" HorizontalAlignment="Left" TextAlignment="Left" VerticalAlignment="Center"
+                            <TextBox Visibility="Visible" Width="100" Height="25" BorderThickness="0.5"
+                                     Background="Transparent" Foreground="{DynamicResource WindowText}"
+                                     Margin="2" Padding="3" FontSize="15" HorizontalAlignment="Left"
+                                     TextAlignment="Left" VerticalAlignment="Center"
                                      x:Name="SearchBox" Text="{Binding SearchInput}"/>
-                            <TextBlock Text="Поиск..." Margin="6,0,0,0" FontSize="15" 
-                                       VerticalAlignment="Center" HorizontalAlignment="Left" IsHitTestVisible="False"
+                            <TextBlock Text="Поиск..." Margin="6,0,0,0" FontSize="15"
+                                       VerticalAlignment="Center" HorizontalAlignment="Left"
+                                       IsHitTestVisible="False"
                                        Foreground="{DynamicResource WindowText}"
                                        Style="{StaticResource SearchPreview}"/>
                         </Grid>
 
-                        <!-- Кнопка экспорта -->
                         <Button Width="30" Height="30" Margin="2" ToolTip="Экспорт в Excel"
                                 BorderThickness="0" Command="{Binding ExportCommand}" FontSize="15"
                                 Style="{StaticResource SubMenuButton}">
-                            <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE896;" FontSize="15" Foreground="{DynamicResource WindowText}"/>
+                            <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE896;"
+                                       FontSize="15" Foreground="{DynamicResource WindowText}"/>
                         </Button>
                     </StackPanel>
 
-                    <!-- DataGrid -->
-                    <DataGrid Grid.Row="1" x:Name="dgData" Margin="5,5,0,0" AutoGenerateColumns="True" FontSize="12" HorizontalAlignment="Left" VerticalAlignment="Top"
-                        IsReadOnly="{Binding IsReadOnlyMode}" 
+                    <DataGrid Grid.Row="1" x:Name="dgData" Margin="5,5,0,0" AutoGenerateColumns="True"
+                        FontSize="12" HorizontalAlignment="Left" VerticalAlignment="Top"
+                        IsReadOnly="{Binding IsReadOnlyMode}"
                         Style="{DynamicResource MainDataGrid}"
                         AutoGeneratingColumn="dgData_AutoGeneratingColumn" ItemsSource="{Binding TableData}"
                         LoadingRow="dgData_LoadingRow"
                         CanUserAddRows="{Binding IsEditMode}" CanUserDeleteRows="False"
                         BeginningEdit="dgData_BeginningEdit"
                         SelectionUnit="FullRow" SelectionMode="Extended" SelectionChanged="dgData_SelectionChanged"
-                        EnableRowVirtualization="True" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling"/>
+                        EnableRowVirtualization="True" VirtualizingPanel.IsVirtualizing="True"
+                        VirtualizingPanel.VirtualizationMode="Recycling"/>
                 </Grid>
             </TabItem>
 
-            <!-- Панель сообщений -->
             <TabItem Header="Messages">
                 <TextBox Text="{Binding Messages, Mode=OneWay}"
                      IsReadOnly="True" TextWrapping="Wrap"
@@ -137,7 +134,7 @@
                             <Setter Property="Foreground" Value="{DynamicResource WindowText}"/>
                             <Style.Triggers>
                                 <DataTrigger Binding="{Binding IsError}" Value="True">
-                                    <Setter Property="Foreground" Value="#FFFF6B6B"/>
+                                    <Setter Property="Foreground" Value="{DynamicResource ErrorForeground}"/>
                                 </DataTrigger>
                             </Style.Triggers>
                         </Style>
@@ -147,11 +144,18 @@
 
         </TabControl>
 
-        <DockPanel Background="Black" Height="55" Grid.Row="0">
-            <Button DockPanel.Dock="Top" Content="x" Foreground="{DynamicResource WindowText}" ToolTip="Закрыть" HorizontalAlignment="Right"
-                Background="Transparent" BorderThickness="0" Click="Close_Click" IsCancel="True" Height="35"/>
+        <StackPanel Background="{DynamicResource TopBarBackground}" Height="60" Grid.Row="0">
+            <Button Foreground="{DynamicResource WindowText}" Style="{StaticResource RoundedButton}"
+                HorizontalAlignment="Right" Background="Transparent"
+                Click="Close_Click" IsCancel="True" Height="35" FontSize="13">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Image Source="/Images/bx--power-off.png" Width="18" Height="18"
+                           Margin="0,0,6,0" VerticalAlignment="Center"/>
+                    <TextBlock Text="Выход" VerticalAlignment="Center"/>
+                </StackPanel>
+            </Button>
 
-            <Menu DockPanel.Dock="Bottom" Grid.Row="0" Height="20">
+            <Menu Grid.Row="0" Height="25">
                 <MenuItem Header="Справочники" ItemsSource="{Binding ReferenceTables}"
                     ItemContainerStyle="{StaticResource TableMenuItemStyle}">
                     <MenuItem.ItemTemplate>
@@ -171,17 +175,18 @@
                 </MenuItem>
 
                 <MenuItem Header="Разное">
-                    <MenuItem Header="Запросы" Click="InputRequest_Click"/>
-                    <MenuItem Header="Настройки" Click="OpenSettings_Click"/>
+                    <MenuItem Header="Запросы" Click="InputRequest_Click" Style="{StaticResource SubMenuItem}"/>
+                    <MenuItem Header="Настройки" Click="OpenSettings_Click" Style="{StaticResource SubMenuItem}"/>
                 </MenuItem>
 
-                <MenuItem Header="Аналитика" Tag="Аналитика" Name="AnalyticsMenuItem" Click="OpenAnalytics_Click"/>
+                <MenuItem Header="Аналитика" Tag="Аналитика" Name="AnalyticsMenuItem"
+                          Click="OpenAnalytics_Click"/>
                 <MenuItem Header="Справка"/>
                 <MenuItem Header="Выполнить" Margin="1" Command="{Binding RunCommand}"/>
             </Menu>
-        </DockPanel>
+        </StackPanel>
 
-        <Frame Grid.Row="1" Grid.RowSpan="3" Name="fmPage" 
+        <Frame Grid.Row="1" Grid.RowSpan="3" Name="fmPage"
                NavigationUIVisibility="Hidden" Visibility="Collapsed" Panel.ZIndex="3"
                Background="{DynamicResource MainBackground}"/>
     </Grid>

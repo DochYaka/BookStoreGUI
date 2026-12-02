@@ -9,6 +9,6 @@ namespace csharp_DBCourseWork_sem5.Models.Interfaces
         IReadOnlyList<TableInfo> GetAllowedTables(string role);
         HashSet<string> GetNotNullColumns(string tableName);
         List<string> GetPrimaryKey(string tableName);
-        Dictionary<string, object?> GetDefaultValues(string tableName);
+        Dictionary<string, object?> GetValues(string tableName);
     }
 }

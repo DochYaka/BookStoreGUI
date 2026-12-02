@@ -215,7 +215,7 @@ namespace csharp_DBCourseWork_sem5.ViewModels
 
             try
             {
-                var defaults = _catalog.GetDefaultValues(_loadedTable.Name);
+                var defaults = _catalog.GetValues(_loadedTable.Name);
 
                 foreach (var kvp in defaults)
                 {

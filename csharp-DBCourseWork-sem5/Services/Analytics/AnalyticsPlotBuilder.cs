@@ -4,6 +4,15 @@ using OxyPlot.Series;
 
 namespace csharp_DBCourseWork_sem5.Services
 {
+    /// <summary>Цвета для OxyPlot, резолвятся из текущей темы WPF.</summary>
+    public readonly record struct PlotColors(
+        OxyColor Text,           // подписи, заголовки, легенда
+        OxyColor Grid,           // сетка
+        OxyColor Axis,           // линии осей
+        OxyColor PlotBorder,     // рамка области графика
+        OxyColor Background,     // фон графика
+        OxyColor Series);        // линия/столбцы
+
     public static class AnalyticsPlotBuilder
     {
         public static PlotModel BuildLine(
@@ -12,15 +21,18 @@ namespace csharp_DBCourseWork_sem5.Services
             IReadOnlyList<double> values,
             string xTitle = "",
             string yTitle = "",
-            string seriesTitle = "")
+            string seriesTitle = "",
+            PlotColors? colors = null)
         {
+            var c = colors ?? DefaultDark();
+
             var model = new PlotModel
             {
                 Title = title,
-                TitleColor = OxyColors.White,
-                TextColor = OxyColors.White,
-                PlotAreaBorderColor = OxyColors.Gray,
-                Background = OxyColors.Transparent,
+                TitleColor = c.Text,
+                TextColor = c.Text,
+                PlotAreaBorderColor = c.PlotBorder,
+                Background = c.Background,
             };
 
             var series = new LineSeries
@@ -28,8 +40,8 @@ namespace csharp_DBCourseWork_sem5.Services
                 Title = seriesTitle,
                 MarkerType = MarkerType.Circle,
                 MarkerSize = 4,
-                Color = OxyColor.Parse("#4FC3F7"),
-                MarkerFill = OxyColor.Parse("#4FC3F7"),
+                Color = c.Series,
+                MarkerFill = c.Series,
                 StrokeThickness = 2,
             };
 
@@ -43,26 +55,26 @@ namespace csharp_DBCourseWork_sem5.Services
                 Position = AxisPosition.Bottom,
                 ItemsSource = labels.ToList(),
                 Title = xTitle,
-                TitleColor = OxyColors.White,
-                TextColor = OxyColors.White,
-                TicklineColor = OxyColors.Gray,
-                AxislineColor = OxyColors.Gray,
+                TitleColor = c.Text,
+                TextColor = c.Text,
+                TicklineColor = c.Axis,
+                AxislineColor = c.Axis,
                 MajorGridlineStyle = LineStyle.Dot,
-                MajorGridlineColor = OxyColor.Parse("#33FFFFFF"),
+                MajorGridlineColor = c.Grid,
             });
 
             model.Axes.Add(new LinearAxis
             {
                 Position = AxisPosition.Left,
                 Title = yTitle,
-                TitleColor = OxyColors.White,
-                TextColor = OxyColors.White,
-                TicklineColor = OxyColors.Gray,
-                AxislineColor = OxyColors.Gray,
+                TitleColor = c.Text,
+                TextColor = c.Text,
+                TicklineColor = c.Axis,
+                AxislineColor = c.Axis,
                 MinimumPadding = 0,
                 AbsoluteMinimum = 0,
                 MajorGridlineStyle = LineStyle.Dot,
-                MajorGridlineColor = OxyColor.Parse("#33FFFFFF"),
+                MajorGridlineColor = c.Grid,
                 LabelFormatter = v => v.ToString("N0"),
             });
 
@@ -74,20 +86,23 @@ namespace csharp_DBCourseWork_sem5.Services
             IReadOnlyList<string> labels,
             IReadOnlyList<double> values,
             string xTitle = "",
-            string yTitle = "")
+            string yTitle = "",
+            PlotColors? colors = null)
         {
+            var c = colors ?? DefaultDark();
+
             var model = new PlotModel
             {
                 Title = title,
-                TitleColor = OxyColors.White,
-                TextColor = OxyColors.White,
-                PlotAreaBorderColor = OxyColors.Gray,
-                Background = OxyColors.Transparent,
+                TitleColor = c.Text,
+                TextColor = c.Text,
+                PlotAreaBorderColor = c.PlotBorder,
+                Background = c.Background,
             };
 
             var series = new BarSeries
             {
-                FillColor = OxyColor.Parse("#4FC3F7"),
+                FillColor = c.Series,
                 StrokeThickness = 0,
             };
 
@@ -101,20 +116,20 @@ namespace csharp_DBCourseWork_sem5.Services
                 Position = AxisPosition.Left,
                 ItemsSource = labels.ToList(),
                 Title = yTitle,
-                TitleColor = OxyColors.White,
-                TextColor = OxyColors.White,
-                TicklineColor = OxyColors.Gray,
-                AxislineColor = OxyColors.Gray,
+                TitleColor = c.Text,
+                TextColor = c.Text,
+                TicklineColor = c.Axis,
+                AxislineColor = c.Axis,
             });
 
             model.Axes.Add(new LinearAxis
             {
                 Position = AxisPosition.Bottom,
                 Title = xTitle,
-                TitleColor = OxyColors.White,
-                TextColor = OxyColors.White,
-                TicklineColor = OxyColors.Gray,
-                AxislineColor = OxyColors.Gray,
+                TitleColor = c.Text,
+                TextColor = c.Text,
+                TicklineColor = c.Axis,
+                AxislineColor = c.Axis,
                 MinimumPadding = 0,
                 AbsoluteMinimum = 0,
                 LabelFormatter = v => v.ToString("N0"),
@@ -122,5 +137,13 @@ namespace csharp_DBCourseWork_sem5.Services
 
             return model;
         }
+
+        private static PlotColors DefaultDark() => new(
+            Text: OxyColors.White,
+            Grid: OxyColor.Parse("#33FFFFFF"),
+            Axis: OxyColors.Gray,
+            PlotBorder: OxyColors.Gray,
+            Background: OxyColors.Transparent,
+            Series: OxyColor.Parse("#4FC3F7"));
     }
 }

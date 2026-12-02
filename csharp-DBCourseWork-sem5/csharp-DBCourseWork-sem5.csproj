@@ -12,6 +12,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="Images\bx--power-off.png" />
     <None Remove="Images\LockIcon.png" />
     <None Remove="Images\LogWinBack.jpg" />
     <None Remove="Images\MainWinBack.jpg" />
@@ -41,6 +42,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Resource Include="Images\bx--power-off.png" />
     <Resource Include="Images\LockIcon.png" />
     <Resource Include="Images\LogWinBack.jpg" />
     <Resource Include="Images\MainWinBack.jpg" />

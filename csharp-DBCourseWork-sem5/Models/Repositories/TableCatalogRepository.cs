@@ -78,7 +78,7 @@ namespace csharp_DBCourseWork_sem5.Services
             return result;
         }
 
-        public Dictionary<string, object> GetDefaultValues(string tableName)
+        public Dictionary<string, object> GetValues(string tableName)
         {
             var defaults = new Dictionary<string, object>();
 
