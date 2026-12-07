@@ -206,9 +206,13 @@
                     <MenuItem Header="Настройки" Click="OpenSettings_Click" Style="{StaticResource SubMenuItem}"/>
                 </MenuItem>
 
-                <MenuItem Header="Аналитика" Tag="Аналитика" Name="AnalyticsMenuItem"
-                          Click="OpenAnalytics_Click"/>
-                <MenuItem Header="Справка"/>
+                <MenuItem Header="Аналитика" Tag="Аналитика" Name="AnalyticsMenuItem" Click="OpenAnalytics_Click"/>
+
+                <MenuItem Header="Справка">
+                    <MenuItem Header="Руководство пользователя" Tag="Руководство пользователя" Click="OpenPage_Click"/>
+                    <MenuItem Header="О программе" Tag="О программе" Click="OpenPage_Click"/>
+
+                </MenuItem>
                 <MenuItem Header="Выполнить" Margin="1" Command="{Binding RunCommand}"/>
             </Menu>
         </StackPanel>
