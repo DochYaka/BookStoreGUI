@@ -1,4 +1,5 @@
-﻿using System.IO;
+﻿using csharp_DBCourseWork_sem5.Models;
+using System.IO;
 using System.Text.Json;
 
 namespace csharp_DBCourseWork_sem5.Services.Themes
@@ -6,18 +7,42 @@ namespace csharp_DBCourseWork_sem5.Services.Themes
     public class AppSettings
     {
         public bool IsDarkTheme { get; set; } = true;
+        public bool IsCompact { get; set; } = false;
+
+        public List<HotkeySetting> Hotkeys { get; set; } = new();
 
         private static readonly string FilePath = "settings.json";
 
+        public static List<HotkeySetting> DefaultHotkeys() => new()
+        {
+            new() { Action = "Run",    Gesture = "F5" },
+            new() { Action = "Export", Gesture = "Ctrl+E" },
+            new() { Action = "Search", Gesture = "Ctrl+F" },
+            new() { Action = "Save",   Gesture = "Ctrl+S" }
+        };
+
         public static AppSettings Load()
         {
-            if (!File.Exists(FilePath)) return new AppSettings();
+            if (!File.Exists(FilePath))
+            {
+                var fresh = new AppSettings { Hotkeys = DefaultHotkeys() };
+                return fresh;
+            }
+
             try
             {
                 string json = File.ReadAllText(FilePath);
-                return JsonSerializer.Deserialize<AppSettings>(json) ?? new AppSettings();
+                var settings = JsonSerializer.Deserialize<AppSettings>(json) ?? new AppSettings();
+
+                if (settings.Hotkeys == null || settings.Hotkeys.Count == 0)
+                    settings.Hotkeys = DefaultHotkeys();
+
+                return settings;
             }
-            catch { return new AppSettings(); }
+            catch
+            {
+                return new AppSettings { Hotkeys = DefaultHotkeys() };
+            }
         }
 
         public void Save()
@@ -27,7 +52,7 @@ namespace csharp_DBCourseWork_sem5.Services.Themes
                 string json = JsonSerializer.Serialize(this);
                 File.WriteAllText(FilePath, json);
             }
-            catch {}
+            catch { }
         }
     }
 }

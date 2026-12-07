@@ -1,11 +1,13 @@
 ﻿using csharp_DBCourseWork_sem5.Models;
 using csharp_DBCourseWork_sem5.Services;
 using csharp_DBCourseWork_sem5.Services.Tables;
+using csharp_DBCourseWork_sem5.Services.Themes;
 using csharp_DBCourseWork_sem5.ViewModels;
 using csharp_DBCourseWork_sem5.Views;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Documents;
+using System.Windows.Input;
 
 namespace csharp_DBCourseWork_sem5
 {
@@ -30,6 +32,9 @@ namespace csharp_DBCourseWork_sem5
             ThemeService.ThemeChanged += OnThemeChanged;
             Closed += (_, _) => ThemeService.ThemeChanged -= OnThemeChanged;
 
+            vm.Hotkeys.CollectionChanged += (_, _) => ApplyHotkeys(vm);
+            Loaded += (_, _) => ApplyHotkeys(vm);
+
             vm.PropertyChanged += (s, e) =>
             {
                 if (e.PropertyName == nameof(MainViewModel.HighlightedRows))
@@ -45,6 +50,45 @@ namespace csharp_DBCourseWork_sem5
         }
 
         private void OnThemeChanged() => dgData.Items.Refresh();
+
+        private void ApplyHotkeys(MainViewModel vm)
+        {
+            InputBindings.Clear();
+
+            foreach (var h in vm.Hotkeys)
+            {
+                if (string.IsNullOrWhiteSpace(h.Gesture)) continue;
+
+                if (!TryParseGesture(h.Gesture, out var gesture)) continue;
+
+                ICommand? cmd = h.Action switch
+                {
+                    "Run" => vm.RunCommand,
+                    "Export" => vm.ExportCommand,
+                    "Search" => vm.SearchCommand,
+                    "Save" => vm.SaveChangesCommand,
+                    _ => null
+                };
+                if (cmd == null) continue;
+
+                InputBindings.Add(new KeyBinding(cmd, gesture));
+            }
+        }
+
+        private static bool TryParseGesture(string text, out KeyGesture gesture)
+        {
+            try
+            {
+                var converter = new KeyGestureConverter();
+                gesture = (KeyGesture)converter.ConvertFromString(text)!;
+                return gesture != null;
+            }
+            catch
+            {
+                gesture = null!;
+                return false;
+            }
+        }
 
         private void OnLoadDataFailed(object? sender, EventArgs e)
             => MessageBox.Show($"Ошибка вывода таблиц", "Ошибка подключения", MessageBoxButton.OK, MessageBoxImage.Error);
@@ -177,8 +221,12 @@ namespace csharp_DBCourseWork_sem5
 
         private void OpenSettings_Click(object sender, RoutedEventArgs e)
         {
-            var settingsWindow = new SettingsWindow();
-            settingsWindow.ShowDialog();
+            var win = new SettingsWindow { Owner = this };
+            if (win.ShowDialog() == true && DataContext is MainViewModel vm)
+            {
+                vm.LoadHotkeys(AppSettings.Load().Hotkeys);
+                ApplyHotkeys(vm);
+            }
         }
     }
 }

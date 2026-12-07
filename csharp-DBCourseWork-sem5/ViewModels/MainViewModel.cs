@@ -2,7 +2,7 @@
 using CommunityToolkit.Mvvm.Input;
 using csharp_DBCourseWork_sem5.Models;
 using csharp_DBCourseWork_sem5.Models.Interfaces;
-using csharp_DBCourseWork_sem5.Services;
+using csharp_DBCourseWork_sem5.Services.Themes;
 using Npgsql;
 using System.Collections.ObjectModel;
 using System.Data;
@@ -67,6 +67,9 @@ namespace csharp_DBCourseWork_sem5.ViewModels
 
         public bool IsKeyColumn(string columnName) => _primaryKey.Contains(columnName);
 
+        // === Горячие клавиши ===
+        public ObservableCollection<HotkeySetting> Hotkeys { get; } = new();
+
         public MainViewModel(
             ITableCatalogRepository catalog,
             ITableDataRepository data,
@@ -85,7 +88,24 @@ namespace csharp_DBCourseWork_sem5.ViewModels
             _search = search;
         }
 
-        public void Initialize() => LoadTables();
+        public void Initialize()
+        {
+            LoadTables();
+            LoadHotkeys(AppSettings.Load().Hotkeys);
+        }
+
+        public void LoadHotkeys(IEnumerable<HotkeySetting> source)
+        {
+            Hotkeys.Clear();
+            foreach (var h in source)
+                Hotkeys.Add(new HotkeySetting { Action = h.Action, Gesture = h.Gesture });
+        }
+
+        [RelayCommand]
+        private void ResetHotkeys()
+        {
+            LoadHotkeys(AppSettings.DefaultHotkeys());
+        }
 
         private void LoadTables()
         {

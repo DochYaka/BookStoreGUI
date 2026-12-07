@@ -27,6 +27,9 @@ namespace csharp_DBCourseWork_sem5
 
             try
             {
+                var settings = AppSettings.Load();
+                ThemeService.SetDensity(settings.IsCompact);
+
                 var services = new ServiceCollection();
                 ConfigureServices(services);
 

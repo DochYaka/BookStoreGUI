@@ -12,10 +12,6 @@
         WindowStartupLocation="CenterScreen" ResizeMode="NoResize"
         Background="{DynamicResource MainBackground}">
 
-    <Window.InputBindings>
-        <KeyBinding Gesture="F5" Command="{Binding RunCommand}"/>
-    </Window.InputBindings>
-
     <Window.Resources>
         <BooleanToVisibilityConverter x:Key="BoolToVis"/>
 
@@ -63,13 +59,20 @@
 
                     <StackPanel Grid.Row="0" Orientation="Horizontal"
                                 Background="{DynamicResource TopBarBackground}"
-                                Margin="5,0,0,0" Grid.ColumnSpan="2">
-                        <Button Width="30" Height="30" Margin="2" BorderThickness="0" Content="✎"
-                            Command="{Binding ToggleEditCommand}"
-                            Style="{StaticResource SubMenuButton}" ToolTip="Режим редактирования"
-                            FontSize="{DynamicResource FontSizeH3}"/>
+                                Margin="{DynamicResource ToolbarMargin}"
+                                Grid.ColumnSpan="2">
+                        <Button Width="{DynamicResource ToolbarButtonSize}"
+                                Height="{DynamicResource ToolbarButtonSize}"
+                                Margin="{DynamicResource ToolbarButtonMargin}"
+                                BorderThickness="0" Content="✎"
+                                Command="{Binding ToggleEditCommand}"
+                                Style="{StaticResource SubMenuButton}" ToolTip="Режим редактирования"
+                                FontSize="{DynamicResource FontSizeH3}"/>
 
-                        <Button Width="30" Height="30" Margin="2" BorderThickness="0"
+                        <Button Width="{DynamicResource ToolbarButtonSize}"
+                                Height="{DynamicResource ToolbarButtonSize}"
+                                Margin="{DynamicResource ToolbarButtonMargin}"
+                                BorderThickness="0"
                                 Command="{Binding AddNewRowCommand}"
                                 Visibility="{Binding IsEditMode, Converter={StaticResource BoolToVis}}"
                                 Style="{StaticResource SubMenuButton}" ToolTip="Добавить строку">
@@ -77,19 +80,28 @@
                                        Foreground="{DynamicResource WindowText}"/>
                         </Button>
 
-                        <Button Width="30" Height="30" Margin="2" BorderThickness="0" Content="💾"
-                            Command="{Binding SaveChangesCommand}" Click="Save_Click"
-                            Visibility="{Binding IsEditMode, Converter={StaticResource BoolToVis}}"
-                            Style="{StaticResource SubMenuButton}" ToolTip="Сохранить изменения"
-                            FontSize="{DynamicResource FontSizeH3}"/>
+                        <Button Width="{DynamicResource ToolbarButtonSize}"
+                                Height="{DynamicResource ToolbarButtonSize}"
+                                Margin="{DynamicResource ToolbarButtonMargin}"
+                                BorderThickness="0" Content="💾"
+                                Command="{Binding SaveChangesCommand}" Click="Save_Click"
+                                Visibility="{Binding IsEditMode, Converter={StaticResource BoolToVis}}"
+                                Style="{StaticResource SubMenuButton}" ToolTip="Сохранить изменения"
+                                FontSize="{DynamicResource FontSizeH3}"/>
 
-                        <Button Width="30" Height="30" Margin="2" BorderThickness="0" Content="🗑"
-                            Command="{Binding DeleteRowsCommand}"
-                            Visibility="{Binding IsEditMode, Converter={StaticResource BoolToVis}}"
-                            Style="{StaticResource SubMenuButton}" ToolTip="Удалить выбранные строки"
-                            FontSize="{DynamicResource FontSizeH3}"/>
+                        <Button Width="{DynamicResource ToolbarButtonSize}"
+                                Height="{DynamicResource ToolbarButtonSize}"
+                                Margin="{DynamicResource ToolbarButtonMargin}"
+                                BorderThickness="0" Content="🗑"
+                                Command="{Binding DeleteRowsCommand}"
+                                Visibility="{Binding IsEditMode, Converter={StaticResource BoolToVis}}"
+                                Style="{StaticResource SubMenuButton}" ToolTip="Удалить выбранные строки"
+                                FontSize="{DynamicResource FontSizeH3}"/>
 
-                        <Button Width="30" Height="30" Margin="2" BorderThickness="0" Content="🔍"
+                        <Button Width="{DynamicResource ToolbarButtonSize}"
+                                Height="{DynamicResource ToolbarButtonSize}"
+                                Margin="{DynamicResource ToolbarButtonMargin}"
+                                BorderThickness="0" Content="🔍"
                                 Command="{Binding SearchCommand}"
                                 Style="{StaticResource SubMenuButton}" ToolTip="Поиск"
                                 FontSize="{DynamicResource FontSizeH3}"/>
@@ -109,7 +121,10 @@
                                        Style="{StaticResource SearchPreview}"/>
                         </Grid>
 
-                        <Button Width="30" Height="30" Margin="2" ToolTip="Экспорт в Excel"
+                        <Button Width="{DynamicResource ToolbarButtonSize}"
+                                Height="{DynamicResource ToolbarButtonSize}"
+                                Margin="{DynamicResource ToolbarButtonMargin}"
+                                ToolTip="Экспорт в Excel"
                                 BorderThickness="0" Command="{Binding ExportCommand}"
                                 Style="{StaticResource SubMenuButton}"
                                 FontSize="{DynamicResource FontSizeH3}">
@@ -167,7 +182,7 @@
                 </StackPanel>
             </Button>
 
-            <Menu Grid.Row="0" Height="25">
+            <Menu Grid.Row="0" Height="{DynamicResource MenuHeight}">
                 <MenuItem Header="Справочники" ItemsSource="{Binding ReferenceTables}"
                     ItemContainerStyle="{StaticResource TableMenuItemStyle}">
                     <MenuItem.ItemTemplate>

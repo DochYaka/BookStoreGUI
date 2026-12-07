@@ -10,6 +10,18 @@
     <sys:Double x:Key="FontSizeSmall">12</sys:Double>
     <sys:Double x:Key="FontSizeMono">13</sys:Double>
 
+    <!-- ===================== Плотность (по умолчанию) ===================== -->
+    <sys:Double x:Key="DataGridRowHeight">24</sys:Double>
+    <sys:Double x:Key="DataGridFontSize">12</sys:Double>
+    <Thickness x:Key="DataGridCellPadding">2,0</Thickness>
+    <Thickness x:Key="DataGridHeaderPadding">5</Thickness>
+    <Thickness x:Key="MenuItemPadding">8,4</Thickness>
+    <Thickness x:Key="TabItemPadding">10,2</Thickness>
+    <sys:Double x:Key="ToolbarButtonSize">30</sys:Double>
+    <Thickness x:Key="ToolbarButtonMargin">2</Thickness>
+    <Thickness x:Key="ToolbarMargin">5,0,0,0</Thickness>
+    <sys:Double x:Key="MenuHeight">25</sys:Double>
+
     <!-- ===================== Базовые / окно ===================== -->
     <SolidColorBrush x:Key="MainBackground" Color="#FF222121"/>
     <SolidColorBrush x:Key="PanelBackground" Color="#FF454141"/>
@@ -83,7 +95,7 @@
     <Style TargetType="MenuItem">
         <Setter Property="Foreground" Value="{DynamicResource MenuItemForeground}"/>
         <Setter Property="Background" Value="Transparent"/>
-        <Setter Property="Padding" Value="8,4"/>
+        <Setter Property="Padding" Value="{DynamicResource MenuItemPadding}"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="MenuItem">
@@ -210,6 +222,8 @@
 
     <!-- ===================== DataGrid ===================== -->
     <Style x:Key="MainDataGrid" TargetType="DataGrid">
+        <Setter Property="RowHeight" Value="{DynamicResource DataGridRowHeight}"/>
+        <Setter Property="FontSize" Value="{DynamicResource DataGridFontSize}"/>
         <Setter Property="Foreground" Value="{StaticResource WindowText}"/>
         <Setter Property="Background" Value="{StaticResource MainBackground}"/>
         <Setter Property="RowBackground" Value="{StaticResource MainBackground}"/>
@@ -228,6 +242,7 @@
     </Style>
 
     <Style TargetType="DataGridCell">
+        <Setter Property="Padding" Value="{DynamicResource DataGridCellPadding}"/>
         <Setter Property="Foreground" Value="{StaticResource WindowText}"/>
         <Setter Property="Background" Value="Transparent"/>
         <Setter Property="BorderThickness" Value="0"/>
@@ -261,7 +276,7 @@
     <Style TargetType="DataGridColumnHeader">
         <Setter Property="Foreground" Value="{StaticResource DataGridHeaderForeground}"/>
         <Setter Property="Background" Value="{StaticResource DataGridHeaderBackground}"/>
-        <Setter Property="Padding" Value="5"/>
+        <Setter Property="Padding" Value="{DynamicResource DataGridHeaderPadding}"/>
         <Setter Property="BorderThickness" Value="0,0,0,1"/>
         <Setter Property="BorderBrush" Value="{StaticResource DataGridHeaderBorder}"/>
     </Style>

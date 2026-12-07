@@ -1,0 +1,16 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+    <sys:Double x:Key="DataGridRowHeight">19</sys:Double>
+    <sys:Double x:Key="DataGridFontSize">11</sys:Double>
+    <Thickness x:Key="DataGridCellPadding">0,0</Thickness>
+    <Thickness x:Key="DataGridHeaderPadding">2</Thickness>
+    <Thickness x:Key="MenuItemPadding">4,1</Thickness>
+    <Thickness x:Key="TabItemPadding">6,0</Thickness>
+    <sys:Double x:Key="ToolbarButtonSize">22</sys:Double>
+    <Thickness x:Key="ToolbarButtonMargin">1</Thickness>
+    <Thickness x:Key="ToolbarMargin">2,0,0,0</Thickness>
+    <sys:Double x:Key="MenuHeight">21</sys:Double>
+
+</ResourceDictionary>
