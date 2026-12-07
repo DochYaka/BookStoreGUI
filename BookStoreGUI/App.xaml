@@ -1,0 +1,19 @@
+﻿<Application x:Class="BookStoreGUI.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+            </ResourceDictionary.MergedDictionaries>
+
+            <Style TargetType="Window">
+                <Setter Property="FontFamily" Value="Bahnschrift"/>
+                <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}"/>
+            </Style>
+            <Style TargetType="Page">
+                <Setter Property="FontFamily" Value="Bahnschrift"/>
+                <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}"/>
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
