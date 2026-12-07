@@ -1,12 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.IO.Packaging;
-using System.Security.Cryptography;
+﻿using System.Security.Cryptography;
 using System.Text;
 
-namespace csharp_DBCourseWork_sem5.Services
+namespace BookStore.Auth.Sevices
 {
-    public static class PasswordHasherService
+    public static class PasswordHasher
     {
         public static string GenerateSalt()
         {
@@ -28,5 +25,8 @@ namespace csharp_DBCourseWork_sem5.Services
                 return Convert.ToHexString(hashBytes);
             }
         }
+
+        public static bool Verify(string password, string hash, string salt)
+            => HashPassword(password, salt) == hash;
     }
 }

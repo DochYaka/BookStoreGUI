@@ -204,6 +204,7 @@
                 <MenuItem Header="Разное">
                     <MenuItem Header="Запросы" Click="InputRequest_Click" Style="{StaticResource SubMenuItem}"/>
                     <MenuItem Header="Настройки" Click="OpenSettings_Click" Style="{StaticResource SubMenuItem}"/>
+                    <MenuItem Header="Смена пароля" Click="ChangePassword_Click" Style="{StaticResource SubMenuItem}"/>
                 </MenuItem>
 
                 <MenuItem Header="Аналитика" Tag="Аналитика" Name="AnalyticsMenuItem" Click="OpenAnalytics_Click"/>

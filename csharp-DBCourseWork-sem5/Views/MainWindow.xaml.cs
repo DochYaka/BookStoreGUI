@@ -228,5 +228,10 @@ namespace csharp_DBCourseWork_sem5
                 ApplyHotkeys(vm);
             }
         }
+
+        private void ChangePassword_Click(object sender, RoutedEventArgs e)
+        {
+            _navigation.ShowChangePassword();
+        }
     }
 }

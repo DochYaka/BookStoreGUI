@@ -6,9 +6,12 @@ using csharp_DBCourseWork_sem5.Services.Tables;
 using csharp_DBCourseWork_sem5.Services.Themes;
 using csharp_DBCourseWork_sem5.ViewModels;
 using csharp_DBCourseWork_sem5.Views;
+using BookStore.Auth.Models.Interfaces;
+using BookStore.Auth.Sevices;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using System.Windows;
+using BookStore.Auth.Services;
 
 namespace csharp_DBCourseWork_sem5
 {
@@ -87,11 +90,14 @@ namespace csharp_DBCourseWork_sem5
             services.AddSingleton<ISearchService, SearchService>();
             services.AddSingleton<IExportService, ExcelExportService>();
             services.AddSingleton<IDialogService, WpfDialogService>();
-            services.AddSingleton<IUserSession, UserSessionAdapter>();
             services.AddTransient<IUsersRepository, UsersRepository>();
             services.AddSingleton<INavigationService, WindowNavigationService>();
             services.AddSingleton<DatabaseWarmupService>();
             services.AddTransient<AuthService>();
+            services.AddTransient<IAuthService>(sp => sp.GetRequiredService<AuthService>());
+            services.AddSingleton<UserSessionAdapter>();
+            services.AddSingleton<IUserSession>(sp => sp.GetRequiredService<UserSessionAdapter>());
+            services.AddTransient<IChangePasswordService, ChangePasswordService>();
             services.AddSingleton<IAnalyticsService, AnalyticsService>();
             services.AddSingleton<IPageService, PageService>();
 
@@ -105,6 +111,7 @@ namespace csharp_DBCourseWork_sem5
             services.AddTransient<AnalyticsWindow>();
             services.AddTransient<AnalyticsViewModel>();
             services.AddTransient<ChangePasswordWindow>();
+            services.AddTransient<ChangePasswordViewModel>();
         }
     }
 }
