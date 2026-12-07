@@ -28,7 +28,8 @@ namespace csharp_DBCourseWork_sem5.Models.Repositories
                         Id = u.Id, 
                         Login = u.Login, 
                         PasswordHash = u.PasswordHash,
-                        Salt = u.Salt
+                        Salt = u.Salt,
+                        Role = u.Role
                     })
                     .FirstOrDefaultAsync();
             }
