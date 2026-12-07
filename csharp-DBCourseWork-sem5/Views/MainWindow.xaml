@@ -8,7 +8,8 @@
         mc:Ignorable="d"
         d:DataContext="{d:DesignInstance Type=vm:MainViewModel}"
         Title="Книжный магазин" Height="650" Width="1000"
-        FontFamily="Bahnschrift" FontSize="25" WindowStartupLocation="CenterScreen" ResizeMode="NoResize"
+        FontFamily="Bahnschrift"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize"
         Background="{DynamicResource MainBackground}">
 
     <Window.InputBindings>
@@ -17,7 +18,7 @@
 
     <Window.Resources>
         <BooleanToVisibilityConverter x:Key="BoolToVis"/>
-        
+
         <Style x:Key="TableMenuItemStyle" TargetType="MenuItem" BasedOn="{StaticResource SubMenuItem}">
             <EventSetter Event="Click" Handler="MenuItem_Click"/>
         </Style>
@@ -65,53 +66,63 @@
                                 Margin="5,0,0,0" Grid.ColumnSpan="2">
                         <Button Width="30" Height="30" Margin="2" BorderThickness="0" Content="✎"
                             Command="{Binding ToggleEditCommand}"
-                            Style="{StaticResource SubMenuButton}" ToolTip="Режим редактирования"/>
+                            Style="{StaticResource SubMenuButton}" ToolTip="Режим редактирования"
+                            FontSize="{DynamicResource FontSizeH3}"/>
 
                         <Button Width="30" Height="30" Margin="2" BorderThickness="0"
                                 Command="{Binding AddNewRowCommand}"
                                 Visibility="{Binding IsEditMode, Converter={StaticResource BoolToVis}}"
                                 Style="{StaticResource SubMenuButton}" ToolTip="Добавить строку">
-                            <TextBlock Text="+" FontSize="20" Foreground="{DynamicResource WindowText}"/>
+                            <TextBlock Text="+" FontSize="{DynamicResource FontSizeH3}"
+                                       Foreground="{DynamicResource WindowText}"/>
                         </Button>
 
                         <Button Width="30" Height="30" Margin="2" BorderThickness="0" Content="💾"
                             Command="{Binding SaveChangesCommand}" Click="Save_Click"
                             Visibility="{Binding IsEditMode, Converter={StaticResource BoolToVis}}"
-                            Style="{StaticResource SubMenuButton}" ToolTip="Сохранить изменения"/>
+                            Style="{StaticResource SubMenuButton}" ToolTip="Сохранить изменения"
+                            FontSize="{DynamicResource FontSizeH3}"/>
 
                         <Button Width="30" Height="30" Margin="2" BorderThickness="0" Content="🗑"
                             Command="{Binding DeleteRowsCommand}"
                             Visibility="{Binding IsEditMode, Converter={StaticResource BoolToVis}}"
-                            Style="{StaticResource SubMenuButton}" ToolTip="Удалить выбранные строки"/>
+                            Style="{StaticResource SubMenuButton}" ToolTip="Удалить выбранные строки"
+                            FontSize="{DynamicResource FontSizeH3}"/>
 
                         <Button Width="30" Height="30" Margin="2" BorderThickness="0" Content="🔍"
                                 Command="{Binding SearchCommand}"
-                                Style="{StaticResource SubMenuButton}" ToolTip="Поиск"/>
+                                Style="{StaticResource SubMenuButton}" ToolTip="Поиск"
+                                FontSize="{DynamicResource FontSizeH3}"/>
 
                         <Grid>
                             <TextBox Visibility="Visible" Width="100" Height="25" BorderThickness="0.5"
                                      Background="Transparent" Foreground="{DynamicResource WindowText}"
-                                     Margin="2" Padding="3" FontSize="15" HorizontalAlignment="Left"
+                                     Margin="2" Padding="3" HorizontalAlignment="Left"
                                      TextAlignment="Left" VerticalAlignment="Center"
-                                     x:Name="SearchBox" Text="{Binding SearchInput}"/>
-                            <TextBlock Text="Поиск..." Margin="6,0,0,0" FontSize="15"
+                                     x:Name="SearchBox" Text="{Binding SearchInput}"
+                                     FontSize="{DynamicResource FontSizeBody}"/>
+                            <TextBlock Text="Поиск..." Margin="6,0,0,0"
                                        VerticalAlignment="Center" HorizontalAlignment="Left"
                                        IsHitTestVisible="False"
                                        Foreground="{DynamicResource WindowText}"
+                                       FontSize="{DynamicResource FontSizeBody}"
                                        Style="{StaticResource SearchPreview}"/>
                         </Grid>
 
                         <Button Width="30" Height="30" Margin="2" ToolTip="Экспорт в Excel"
-                                BorderThickness="0" Command="{Binding ExportCommand}" FontSize="15"
-                                Style="{StaticResource SubMenuButton}">
+                                BorderThickness="0" Command="{Binding ExportCommand}"
+                                Style="{StaticResource SubMenuButton}"
+                                FontSize="{DynamicResource FontSizeH3}">
                             <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE896;"
-                                       FontSize="15" Foreground="{DynamicResource WindowText}"/>
+                                       FontSize="{DynamicResource FontSizeH3}"
+                                       Foreground="{DynamicResource WindowText}"/>
                         </Button>
                     </StackPanel>
 
                     <DataGrid Grid.Row="1" x:Name="dgData" Margin="5,5,0,0" AutoGenerateColumns="True"
-                        FontSize="12" HorizontalAlignment="Left" VerticalAlignment="Top"
-                        IsReadOnly="{Binding IsReadOnlyMode}" 
+                        FontSize="{DynamicResource FontSizeSmall}"
+                        HorizontalAlignment="Left" VerticalAlignment="Top"
+                        IsReadOnly="{Binding IsReadOnlyMode}"
                         Style="{DynamicResource MainDataGrid}"
                         AutoGeneratingColumn="dgData_AutoGeneratingColumn" ItemsSource="{Binding TableData}"
                         LoadingRow="dgData_LoadingRow"
@@ -128,7 +139,7 @@
                      IsReadOnly="True" TextWrapping="Wrap"
                      VerticalScrollBarVisibility="Auto"
                      Background="Transparent" BorderThickness="0"
-                     FontFamily="Consolas" FontSize="14" Margin="5">
+                     FontFamily="Consolas" FontSize="{DynamicResource FontSizeMono}" Margin="5">
                     <TextBox.Style>
                         <Style TargetType="TextBox">
                             <Setter Property="Foreground" Value="{DynamicResource WindowText}"/>
@@ -147,7 +158,8 @@
         <StackPanel Background="{DynamicResource TopBarBackground}" Height="60" Grid.Row="0">
             <Button Foreground="{DynamicResource WindowText}" Style="{StaticResource RoundedButton}"
                 HorizontalAlignment="Right" Background="Transparent"
-                Click="Close_Click" IsCancel="True" Height="35" FontSize="13">
+                Click="Close_Click" IsCancel="True" Height="35"
+                FontSize="{DynamicResource FontSizeSmall}">
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                     <Image Source="/Images/bx--power-off.png" Width="18" Height="18"
                            Margin="0,0,6,0" VerticalAlignment="Center"/>

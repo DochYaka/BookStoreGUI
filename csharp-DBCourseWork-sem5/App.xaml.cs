@@ -1,7 +1,6 @@
 ﻿using csharp_DBCourseWork_sem5.Models;
 using csharp_DBCourseWork_sem5.Models.Interfaces;
 using csharp_DBCourseWork_sem5.Models.Repositories;
-using csharp_DBCourseWork_sem5.Pages;
 using csharp_DBCourseWork_sem5.Services;
 using csharp_DBCourseWork_sem5.Services.Tables;
 using csharp_DBCourseWork_sem5.Services.Themes;
@@ -45,6 +44,7 @@ namespace csharp_DBCourseWork_sem5
                                 MessageBoxButton.OK, MessageBoxImage.Error);
                 Shutdown();
             }
+
         }
 
         private void ApplyTheme()

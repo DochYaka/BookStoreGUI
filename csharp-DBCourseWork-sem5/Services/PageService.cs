@@ -1,5 +1,4 @@
-﻿using csharp_DBCourseWork_sem5.Pages;
-using Microsoft.Extensions.DependencyInjection;
+﻿using Microsoft.Extensions.DependencyInjection;
 using System.Windows.Controls;
 
 namespace csharp_DBCourseWork_sem5.Services
@@ -15,7 +14,6 @@ namespace csharp_DBCourseWork_sem5.Services
         {
             ["Руководство пользователя"] = typeof(UserManualPage),
             ["О программе"] = typeof(AboutPage),
-            //["Аналитика"] = typeof(AnalyticsPage),
         };
 
         private readonly IServiceProvider _provider;

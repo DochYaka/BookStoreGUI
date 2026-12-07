@@ -6,8 +6,8 @@
         xmlns:local="clr-namespace:csharp_DBCourseWork_sem5"
         xmlns:vm="clr-namespace:csharp_DBCourseWork_sem5.ViewModels"
         mc:Ignorable="d"
-        Title="LoginWindow" Height="450" Width="450" WindowStyle="None" 
-        FontFamily="Bahnschrift" FontSize="25" WindowStartupLocation="CenterScreen" ResizeMode="NoResize" Visibility="Visible">
+        Title="LoginWindow" Height="450" Width="450" WindowStyle="None"
+        FontFamily="Bahnschrift" WindowStartupLocation="CenterScreen" ResizeMode="NoResize" Visibility="Visible">
     <Window.InputBindings>
         <KeyBinding Gesture="Enter" Command="{Binding LoginCommand}"/>
     </Window.InputBindings>
@@ -25,11 +25,9 @@
 
         <Image Source="/Images/LogWinBack.jpg" Panel.ZIndex="-20" Grid.ColumnSpan="3" Grid.RowSpan="3"/>
 
-        <Rectangle Fill="Black" VerticalAlignment="Top" Width="auto" Height="40" Grid.ColumnSpan="3"/>
-
         <Grid Visibility="Visible" Grid.Column="1" Grid.Row="1">
 
-            <Rectangle Fill="#80FFFFFF" Width="300" Height="200" Grid.Column="1" Grid.Row="1" RadiusX="20" RadiusY="20" 
+            <Rectangle Fill="#80FFFFFF" Width="300" Height="200" Grid.Column="1" Grid.Row="1" RadiusX="20" RadiusY="20"
                    VerticalAlignment="Top" Margin="0 40 0 0"/>
             <StackPanel Grid.Column="1" Grid.Row="1" Height="auto" Width="260" Margin="0 50 0 0" VerticalAlignment="Top">
                 <Image Source="/Images/UserIcon.png" Height="64" Width="64" Margin="5"/>
@@ -38,7 +36,9 @@
 
                     <Border CornerRadius="10" BorderThickness="2.5" BorderBrush="White" Padding="8,0" Margin="3">
                         <TextBox Background="Transparent" BorderThickness="0" Foreground="White"
-                            MinHeight="30" Height="40" MinWidth="150" MaxWidth="150" Text="{Binding UserName, UpdateSourceTrigger=PropertyChanged}"
+                            MinHeight="30" Height="40" MinWidth="150" MaxWidth="150"
+                            Text="{Binding UserName, UpdateSourceTrigger=PropertyChanged}"
+                            FontSize="{DynamicResource FontSizeBody}"
                             VerticalContentAlignment="Center" ToolTip="Введите логин" Name="txtLogin"/>
                     </Border>
                 </WrapPanel>
@@ -49,13 +49,14 @@
                     <Border CornerRadius="10" BorderThickness="2.5" BorderBrush="White" Padding="8,0" Margin="3">
                         <PasswordBox Background="Transparent" BorderThickness="0" Foreground="White"
                              MinHeight="30" Height="40" MinWidth="150" MaxWidth="150"
+                             FontSize="{DynamicResource FontSizeBody}"
                              VerticalContentAlignment="Center" ToolTip="Введите пароль" PasswordChanged="PasswordBox_PasswordChanged"/>
                     </Border>
                 </WrapPanel>
             </StackPanel>
 
-            <Border x:Name="brdLogin" Height="50" Width="240" BorderThickness="0.5" CornerRadius="10" Background="#80FFFFFF" Cursor="Hand" 
-                Padding="8,0" Margin="0 0 0 50" VerticalAlignment="Bottom" Grid.Column="1" Grid.Row="1" 
+            <Border x:Name="brdLogin" Height="50" Width="240" BorderThickness="0.5" CornerRadius="10" Background="#80FFFFFF" Cursor="Hand"
+                Padding="8,0" Margin="0 0 0 50" VerticalAlignment="Bottom" Grid.Column="1" Grid.Row="1"
                 MouseEnter="brdLogin_MouseEnter" MouseLeave="brdLogin_MouseLeave">
 
                 <Border.InputBindings>
@@ -63,30 +64,19 @@
                       Command="{Binding LoginCommand}" />
                 </Border.InputBindings>
 
-                <TextBlock Text="Войти" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                <TextBlock Text="Войти" Foreground="White"
+                           FontSize="{DynamicResource FontSizeH3}"
+                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Border>
         </Grid>
 
-        <StackPanel Orientation="Horizontal" Grid.Column="1" Grid.ColumnSpan="2" Width="auto" HorizontalAlignment="Right">
-            <Label Content="⚙" Foreground="White" Width="40" Margin="2" Padding="4,4,5,5" MouseLeftButtonDown="OpenSettings_Click"/>
-
-            <Label Content="?" Foreground="white" Width="40" ToolTip="Справка" Cursor="Help" 
-                   HorizontalContentAlignment="Center" Margin="2">
-                <Label.ContextMenu>
-                    <ContextMenu>
-                        <MenuItem Header="Руководство пользователя" Click="OpenPage_Click"/>
-                        <MenuItem Header="О программе" Click="OpenPage_Click"/>
-                    </ContextMenu>
-                </Label.ContextMenu>
-            </Label>
-
-            <Button Content="x" Foreground="white" ToolTip="Закрыть" Width="40" HorizontalContentAlignment="Center"
-                    Background="Transparent" BorderThickness="0" Click="Close_Click" IsCancel="True" Margin="2" Padding="10,3,10,5"/>
+        <StackPanel Grid.ColumnSpan="3" Background="{DynamicResource TopBarBackground}" Height="40" Grid.Row="0">
+            <Button Foreground="{DynamicResource WindowText}" Style="{StaticResource RoundedButton}"
+                HorizontalAlignment="Right" Background="Transparent" Content="⨉"
+                Click="Close_Click" IsCancel="True" Height="35"
+                FontSize="{DynamicResource FontSizeSmall}">
+            </Button>
         </StackPanel>
-
-
-        <Label Grid.Row="3" Grid.ColumnSpan="2" Content="Забыли пароль?" Foreground="White" VerticalAlignment="Bottom"
-               MouseLeftButtonDown="ChangePassword_Click"/>
 
         <Frame Grid.Row="1" Grid.RowSpan="2" Grid.ColumnSpan="3" Name="fmPage" NavigationUIVisibility="Hidden" Visibility="Collapsed"/>
     </Grid>

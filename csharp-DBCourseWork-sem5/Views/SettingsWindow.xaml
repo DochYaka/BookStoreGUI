@@ -8,15 +8,17 @@
         <StackPanel Margin="20" VerticalAlignment="Center">
             <TextBlock Text="Настройки приложения"
                        Foreground="{DynamicResource WindowText}"
-                       FontSize="20" HorizontalAlignment="Center" Margin="0,0,0,20"/>
+                       FontSize="{DynamicResource FontSizeH1}"
+                       HorizontalAlignment="Center" Margin="0,0,0,20"/>
 
             <CheckBox x:Name="chkDarkTheme" Content="Тёмная тема"
                       Foreground="{DynamicResource WindowText}"
-                      FontSize="16" Margin="0,0,0,15"/>
+                      FontSize="{DynamicResource FontSizeBody}" Margin="0,0,0,15"/>
 
             <Button Content="Сохранить" Click="btnSave_Click" Height="40"
                     Background="{DynamicResource ButtonBackground}"
                     Foreground="{DynamicResource ButtonForeground}"
+                    FontSize="{DynamicResource FontSizeH3}"
                     BorderThickness="0"/>
         </StackPanel>
     </Grid>

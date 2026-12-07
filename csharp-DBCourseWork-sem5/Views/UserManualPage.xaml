@@ -6,7 +6,7 @@
       xmlns:local="clr-namespace:csharp_DBCourseWork_sem5"
       mc:Ignorable="d"
       d:DesignHeight="450" d:DesignWidth="800"
-      Title="UserManualPage" FontFamily="Bahnschrift" FontSize="25"
+      Title="UserManualPage" FontFamily="Bahnschrift"
       Background="{DynamicResource MainBackground}">
 
     <Grid Background="{DynamicResource MainBackground}">
@@ -18,11 +18,12 @@
         <TextBlock Grid.Row="0" Text="Руководство пользователя"
                    Background="{DynamicResource TopBarBackground}"
                    Foreground="{DynamicResource WindowText}"
-                   FontSize="30" TextAlignment="Center"/>
+                   FontSize="{DynamicResource FontSizeH1}" TextAlignment="Center"/>
 
         <RichTextBox Grid.Row="1" x:Name="rtbAbout" BorderThickness="0"
                      Background="{DynamicResource SqlEditorBackground}"
                      Foreground="{DynamicResource WindowText}"
+                     FontSize="{DynamicResource FontSizeBody}"
                      VerticalScrollBarVisibility="Auto"
                      HorizontalScrollBarVisibility="Disabled" IsReadOnly="True"/>
     </Grid>
