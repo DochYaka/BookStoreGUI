@@ -27,6 +27,9 @@ namespace csharp_DBCourseWork_sem5
             vm.LoadDataFailed += OnLoadDataFailed;
             vm.ConnectionFailed += OnConnectionFailed;
 
+            ThemeService.ThemeChanged += OnThemeChanged;
+            Closed += (_, _) => ThemeService.ThemeChanged -= OnThemeChanged;
+
             vm.PropertyChanged += (s, e) =>
             {
                 if (e.PropertyName == nameof(MainViewModel.HighlightedRows))
@@ -41,25 +44,19 @@ namespace csharp_DBCourseWork_sem5
             Closing += (_, _) => navigation.ShowLogin();
         }
 
+        private void OnThemeChanged() => dgData.Items.Refresh();
+
         private void OnLoadDataFailed(object? sender, EventArgs e)
             => MessageBox.Show($"Ошибка вывода таблиц", "Ошибка подключения", MessageBoxButton.OK, MessageBoxImage.Error);
 
         private void OnConnectionFailed(object? sender, EventArgs e)
             => MessageBox.Show("Нет соединения с БД", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
 
-        private void TreeView_SelectedItemChanged(object sender, RoutedPropertyChangedEventArgs<object> e)
-        {
-            if (DataContext is MainViewModel vm && e.NewValue is TableInfo selectedTable)
-                vm.SelectedTable = selectedTable;
-        }
-
         private void MenuItem_Click(object sender, RoutedEventArgs e)
         {
             if (sender is MenuItem { DataContext: TableInfo selectedTable } && DataContext is MainViewModel vm)
                 vm.SelectedTable = selectedTable;
-        }
-
-        
+        }        
 
         private void OpenAnalytics_Click(object sender, RoutedEventArgs e)
         {
@@ -81,16 +78,6 @@ namespace csharp_DBCourseWork_sem5
 
             _analyticsWindow = null;
             AnalyticsMenuItem.IsEnabled = true;
-        }
-
-
-        private void rtbRawSql_TextChanged(object sender, TextChangedEventArgs e)
-        {
-            if (DataContext is MainViewModel vm)
-            {
-                TextRange textRange = new TextRange(rtbRawSql.Document.ContentStart, rtbRawSql.Document.ContentEnd);
-                vm.RawSql = textRange.Text.Trim();
-            }
         }
 
         private void dgData_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -128,18 +115,16 @@ namespace csharp_DBCourseWork_sem5
         {
             if (DataContext is not MainViewModel vm) return;
 
-            if (vm.HighlightedRows == null || vm.HighlightedRows.Length == 0)
-            {
-                e.Row.Background = System.Windows.Media.Brushes.Transparent;
-                return;
-            }
-
             if (e.Row.Item is System.Data.DataRowView rowView)
             {
-                if (vm.HighlightedRows.Contains(rowView.Row))
-                    e.Row.Background = (System.Windows.Media.Brush)new System.Windows.Media.BrushConverter().ConvertFrom("#50FFFFFF")!;
-                else
-                    e.Row.Background = System.Windows.Media.Brushes.Transparent;
+                bool highlighted = vm.HighlightedRows != null
+                                && vm.HighlightedRows.Length > 0
+                                && vm.HighlightedRows.Contains(rowView.Row);
+                e.Row.Tag = highlighted ? "highlighted" : null;
+            }
+            else
+            {
+                e.Row.Tag = null;
             }
         }
 
@@ -166,6 +151,15 @@ namespace csharp_DBCourseWork_sem5
         {
             dgData.CommitEdit(DataGridEditingUnit.Cell, true);
             dgData.CommitEdit(DataGridEditingUnit.Row, true);
+        }
+
+        private void rtbRawSql_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            if (DataContext is MainViewModel vm)
+            {
+                TextRange textRange = new TextRange(rtbRawSql.Document.ContentStart, rtbRawSql.Document.ContentEnd);
+                vm.RawSql = textRange.Text.Trim();
+            }
         }
 
         private void InputRequest_Click(object sender, RoutedEventArgs e)

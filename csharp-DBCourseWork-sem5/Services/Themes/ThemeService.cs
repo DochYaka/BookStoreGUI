@@ -6,6 +6,8 @@ namespace csharp_DBCourseWork_sem5.Services
 {
     public static class ThemeService
     {
+        public static event Action? ThemeChanged;
+
         public static void ChangeTheme(bool isDarkTheme)
         {
             string themePath = isDarkTheme ? "Styles/DarkTheme.xaml" : "Styles/LightTheme.xaml";
@@ -27,6 +29,11 @@ namespace csharp_DBCourseWork_sem5.Services
             {
                 Application.Current.Resources.MergedDictionaries.Add(newTheme);
             }
+
+            ThemeChanged?.Invoke();
+
+            foreach (Window w in Application.Current.Windows)
+                w.InvalidateVisual();
         }
     }
 }

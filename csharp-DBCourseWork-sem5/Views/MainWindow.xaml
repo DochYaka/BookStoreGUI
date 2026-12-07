@@ -111,7 +111,7 @@
 
                     <DataGrid Grid.Row="1" x:Name="dgData" Margin="5,5,0,0" AutoGenerateColumns="True"
                         FontSize="12" HorizontalAlignment="Left" VerticalAlignment="Top"
-                        IsReadOnly="{Binding IsReadOnlyMode}"
+                        IsReadOnly="{Binding IsReadOnlyMode}" 
                         Style="{DynamicResource MainDataGrid}"
                         AutoGeneratingColumn="dgData_AutoGeneratingColumn" ItemsSource="{Binding TableData}"
                         LoadingRow="dgData_LoadingRow"

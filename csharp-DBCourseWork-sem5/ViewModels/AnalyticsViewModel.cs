@@ -7,6 +7,8 @@ using OxyPlot;
 using System.Collections.ObjectModel;
 using System.Data;
 using System.Globalization;
+using System.Windows.Media;
+using System.Windows;
 
 namespace csharp_DBCourseWork_sem5.ViewModels
 {
@@ -158,20 +160,25 @@ namespace csharp_DBCourseWork_sem5.ViewModels
                     typesT.Result.Rows.Cast<DataRow>()
                         .Select(r => (Convert.ToString(r[0]) ?? "", Dbl(r[1]))).ToList(),
                     asShare: true);
+
+                var plotColors = CurrentPlotColors();
+
                 MonthPlot = AnalyticsPlotBuilder.BuildLine(
                     "Выручка по месяцам",
                     ByMonth.Select(b => b.Label).ToList(),
                     ByMonth.Select(b => b.Value).ToList(),
                     xTitle: "Месяц",
                     yTitle: "Выручка, ₽",
-                    seriesTitle: "Выручка");
+                    seriesTitle: "Выручка",
+                    colors: plotColors);
 
                 TopBooksPlot = AnalyticsPlotBuilder.BuildBar(
                     "Топ-10 книг по выручке",
                     TopBooks.Select(b => b.Label).ToList(),
                     TopBooks.Select(b => b.Value).ToList(),
                     xTitle: "Выручка, ₽",
-                    yTitle: "Книга");
+                    yTitle: "Книга",
+                    colors: plotColors);
             }
             catch (Exception ex)
             {
@@ -180,6 +187,34 @@ namespace csharp_DBCourseWork_sem5.ViewModels
             finally
             {
                 if (version == _version) IsLoading = false;
+            }
+        }
+
+        public void RefreshPlots()
+        {
+            var plotColors = CurrentPlotColors();
+
+            if (ByMonth.Count > 0)
+            {
+                MonthPlot = AnalyticsPlotBuilder.BuildLine(
+                    "Выручка по месяцам",
+                    ByMonth.Select(b => b.Label).ToList(),
+                    ByMonth.Select(b => b.Value).ToList(),
+                    xTitle: "Месяц",
+                    yTitle: "Выручка, ₽",
+                    seriesTitle: "Выручка",
+                    colors: plotColors);
+            }
+
+            if (TopBooks.Count > 0)
+            {
+                TopBooksPlot = AnalyticsPlotBuilder.BuildBar(
+                    "Топ-10 книг по выручке",
+                    TopBooks.Select(b => b.Label).ToList(),
+                    TopBooks.Select(b => b.Value).ToList(),
+                    xTitle: "Выручка, ₽",
+                    yTitle: "Книга",
+                    colors: plotColors);
             }
         }
 
@@ -251,6 +286,21 @@ namespace csharp_DBCourseWork_sem5.ViewModels
                 return $"Нет соединения с БД: {ex.Message}";
             return $"Ошибка: {ex.Message}";
         }
+
+        private static OxyColor ResolveOxy(string key, OxyColor fallback)
+        {
+            if (Application.Current?.TryFindResource(key) is SolidColorBrush b)
+                return OxyColor.FromArgb(b.Color.A, b.Color.R, b.Color.G, b.Color.B);
+            return fallback;
+        }
+
+        private static PlotColors CurrentPlotColors() => new(
+            Text: ResolveOxy("WindowText", OxyColors.White),
+            Grid: ResolveOxy("DataGridRowBorder", OxyColor.Parse("#33FFFFFF")),
+            Axis: ResolveOxy("DataGridHeaderBorder", OxyColors.Gray),
+            PlotBorder: ResolveOxy("DataGridHeaderBorder", OxyColors.Gray),
+            Background: OxyColors.Transparent,
+            Series: OxyColor.Parse("#4FC3F7"));
     }
 
 }

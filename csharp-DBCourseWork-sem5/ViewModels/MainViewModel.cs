@@ -363,15 +363,6 @@ namespace csharp_DBCourseWork_sem5.ViewModels
                 HighlightedRows = null;
             }
 
-            try
-            {
-                HighlightedTables = _search.Search(ReferenceTables.Concat(OtherTables), SearchInput);
-            }
-            catch
-            {
-                HighlightedTables = null;
-            }
-
             var firstMatch = HighlightedTables?.FirstOrDefault();
             if (firstMatch != null && !ReferenceEquals(firstMatch, SelectedTable))
             {

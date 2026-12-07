@@ -19,16 +19,16 @@ namespace csharp_DBCourseWork_sem5.Services.Tables
                 .ToArray();
         }
 
-        public TableInfo[] Search(IEnumerable<TableInfo> tables, string searchInput)
-        {
-            if (string.IsNullOrWhiteSpace(searchInput))
-                return Array.Empty<TableInfo>();
+        //public TableInfo[] Search(IEnumerable<TableInfo> tables, string searchInput)
+        //{
+        //    if (string.IsNullOrWhiteSpace(searchInput))
+        //        return Array.Empty<TableInfo>();
 
-            string search = searchInput.Trim();
+        //    string search = searchInput.Trim();
 
-            return tables
-                .Where(t => t.DisplayName.Contains(search, StringComparison.OrdinalIgnoreCase))
-                .ToArray();
-        }
+        //    return tables
+        //        .Where(t => t.DisplayName.Contains(search, StringComparison.OrdinalIgnoreCase))
+        //        .ToArray();
+        //}
     }
 }
