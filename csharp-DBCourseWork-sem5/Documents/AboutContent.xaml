@@ -1,0 +1,153 @@
+﻿<FlowDocument xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              FontFamily="{DynamicResource AppFontFamily}"
+              FontSize="{DynamicResource FontSizeBody}"
+              Foreground="{DynamicResource WindowText}"
+              PagePadding="20">
+
+    <Paragraph FontSize="20" FontWeight="Bold"
+               Foreground="{DynamicResource DocumentHeaderForeground}"
+               Margin="0,15,0,5">
+        О программе
+    </Paragraph>
+
+    <Paragraph FontWeight="Bold" Margin="0,5,0,5">Название:</Paragraph>
+    <Paragraph Margin="0,0,0,10">Информационная система книжного магазина (клиентское приложение)</Paragraph>
+
+    <Paragraph FontWeight="Bold" Margin="0,5,0,5">Версия:</Paragraph>
+    <Paragraph Margin="0,0,0,10">3.0</Paragraph>
+
+    <Paragraph FontWeight="Bold" Margin="0,5,0,5">Разработчик:</Paragraph>
+    <Paragraph Margin="0,0,0,10">Киселев и "Компания"</Paragraph>
+
+    <Paragraph FontWeight="Bold" Margin="0,5,0,5">Год разработки:</Paragraph>
+    <Paragraph Margin="0,0,0,10">2026</Paragraph>
+
+    <Paragraph Margin="0,0,0,10">
+        Программа предназначена для работы сотрудников книжного магазина с базой данных:
+        учёт книг и их экземпляров, поставщиков и поставок, заказов физических и юридических лиц,
+        а также кадровый учёт. Каждый сотрудник видит и изменяет только те данные,
+        которые доступны его роли.
+    </Paragraph>
+
+    <Paragraph FontSize="20" FontWeight="Bold"
+               Foreground="{DynamicResource DocumentHeaderForeground}"
+               Margin="0,15,0,5">
+        Возможности
+    </Paragraph>
+
+    <List>
+        <ListItem>
+            <Paragraph Margin="0,0,0,5">вход в систему по логину и паролю с учётом роли пользователя;</Paragraph>
+        </ListItem>
+        <ListItem>
+            <Paragraph Margin="0,0,0,5">просмотр таблиц базы данных, доступных роли, и поиск по ним;</Paragraph>
+        </ListItem>
+        <ListItem>
+            <Paragraph Margin="0,0,0,5">добавление, изменение и удаление записей с проверкой вводимых значений и подтверждением удаления;</Paragraph>
+        </ListItem>
+        <ListItem>
+            <Paragraph Margin="0,0,0,5">выполнение собственных SQL-запросов с выводом результата и сообщений об ошибках;</Paragraph>
+        </ListItem>
+        <ListItem>
+            <Paragraph Margin="0,0,0,5">экспорт данных таблицы в файл Excel;</Paragraph>
+        </ListItem>
+        <ListItem>
+            <Paragraph Margin="0,0,0,5">аналитика продаж: выручка, число заказов, средний чек, прибыль, выручка по месяцам, топ книг и структура клиентов.</Paragraph>
+        </ListItem>
+    </List>
+
+    <Paragraph FontSize="20" FontWeight="Bold"
+               Foreground="{DynamicResource DocumentHeaderForeground}"
+               Margin="0,15,0,5">
+        Технологии
+    </Paragraph>
+    <Paragraph Margin="0,0,0,10">
+        Приложение разработано на языке C# для Windows с использованием WPF и шаблона MVVM
+        (CommunityToolkit.Mvvm). Доступ к данным выполняется через Entity Framework Core
+        и драйвер Npgsql, данные хранятся в СУБД PostgreSQL.
+    </Paragraph>
+
+    <Paragraph FontSize="20" FontWeight="Bold"
+               Foreground="{DynamicResource DocumentHeaderForeground}"
+               Margin="0,15,0,5">
+        Требования к окружению
+    </Paragraph>
+    <List>
+        <ListItem>
+            <Paragraph Margin="0,0,0,5">операционная система Windows 10 или 11;</Paragraph>
+        </ListItem>
+        <ListItem>
+            <Paragraph Margin="0,0,0,5">среда выполнения .NET Desktop Runtime 8.0 (или ваша версия);</Paragraph>
+        </ListItem>
+        <ListItem>
+            <Paragraph Margin="0,0,0,5">доступ по сети к серверу PostgreSQL, на котором развёрнута база данных.</Paragraph>
+        </ListItem>
+    </List>
+
+    <Paragraph FontSize="20" FontWeight="Bold"
+               Foreground="{DynamicResource DocumentHeaderForeground}"
+               Margin="0,15,0,5">
+        Безопасность и права доступа
+    </Paragraph>
+    <Paragraph Margin="0,0,0,10">
+        Пароли пользователей в базе данных не хранятся в открытом виде: сохраняется хеш SHA-256
+        пароля с индивидуальной солью. Права доступа задаются ролью пользователя: после входа
+        в списке отображаются только таблицы, назначенные этой роли.
+    </Paragraph>
+
+    <Table CellSpacing="0"
+           BorderBrush="{DynamicResource DocumentTableBorder}"
+           BorderThickness="1">
+        <Table.Columns>
+            <TableColumn Width="150"/>
+            <TableColumn Width="300"/>
+        </Table.Columns>
+        <TableRowGroup>
+            <TableRow Background="{DynamicResource DocumentTableHeaderBackground}">
+                <TableCell BorderBrush="{DynamicResource DocumentTableBorder}" BorderThickness="1" Padding="5">
+                    <Paragraph FontWeight="Bold"
+                               Foreground="{DynamicResource DocumentTableHeaderForeground}"
+                               Margin="0">Роль</Paragraph>
+                </TableCell>
+                <TableCell BorderBrush="{DynamicResource DocumentTableBorder}" BorderThickness="1" Padding="5">
+                    <Paragraph FontWeight="Bold"
+                               Foreground="{DynamicResource DocumentTableHeaderForeground}"
+                               Margin="0">Доступные данные</Paragraph>
+                </TableCell>
+            </TableRow>
+            <TableRow>
+                <TableCell BorderBrush="{DynamicResource DocumentTableBorder}" BorderThickness="1" Padding="5">
+                    <Paragraph Margin="0">Владелец магазина</Paragraph>
+                </TableCell>
+                <TableCell BorderBrush="{DynamicResource DocumentTableBorder}" BorderThickness="1" Padding="5">
+                    <Paragraph Margin="0">все таблицы</Paragraph>
+                </TableCell>
+            </TableRow>
+            <TableRow Background="{DynamicResource AlternatingRowBackground}">
+                <TableCell BorderBrush="{DynamicResource DocumentTableBorder}" BorderThickness="1" Padding="5">
+                    <Paragraph Margin="0">Менеджер по продажам</Paragraph>
+                </TableCell>
+                <TableCell BorderBrush="{DynamicResource DocumentTableBorder}" BorderThickness="1" Padding="5">
+                    <Paragraph Margin="0">заказы и клиенты</Paragraph>
+                </TableCell>
+            </TableRow>
+            <TableRow>
+                <TableCell BorderBrush="{DynamicResource DocumentTableBorder}" BorderThickness="1" Padding="5">
+                    <Paragraph Margin="0">Товаровед</Paragraph>
+                </TableCell>
+                <TableCell BorderBrush="{DynamicResource DocumentTableBorder}" BorderThickness="1" Padding="5">
+                    <Paragraph Margin="0">книги, экземпляры, поставщики, поставки</Paragraph>
+                </TableCell>
+            </TableRow>
+            <TableRow Background="{DynamicResource AlternatingRowBackground}">
+                <TableCell BorderBrush="{DynamicResource DocumentTableBorder}" BorderThickness="1" Padding="5">
+                    <Paragraph Margin="0">Менеджер по кадрам</Paragraph>
+                </TableCell>
+                <TableCell BorderBrush="{DynamicResource DocumentTableBorder}" BorderThickness="1" Padding="5">
+                    <Paragraph Margin="0">сведения о сотрудниках</Paragraph>
+                </TableCell>
+            </TableRow>
+        </TableRowGroup>
+    </Table>
+</FlowDocument>

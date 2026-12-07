@@ -8,7 +8,7 @@
         mc:Ignorable="d"
         d:DataContext="{d:DesignInstance Type=vm:MainViewModel}"
         Title="Книжный магазин" Height="650" Width="1000"
-        FontFamily="Bahnschrift"
+        FontFamily="{DynamicResource AppFontFamily}"
         WindowStartupLocation="CenterScreen" ResizeMode="NoResize"
         Background="{DynamicResource MainBackground}">
 
@@ -35,7 +35,7 @@
 
         <Border Grid.Row="1" Background="{DynamicResource SqlEditorBackground}">
             <RichTextBox x:Name="rtbRawSql"
-                    Style="{DynamicResource SqlRichTextBox}"
+                    Style="{DynamicResource SqlRichTextBox}" FontFamily="Consolas"
                     AcceptsReturn="True" VerticalScrollBarVisibility="Auto"
                     TextChanged="rtbRawSql_TextChanged">
                 <RichTextBox.Resources>
@@ -202,9 +202,12 @@
                 </MenuItem>
 
                 <MenuItem Header="Разное">
-                    <MenuItem Header="Запросы" Click="InputRequest_Click" Style="{StaticResource SubMenuItem}"/>
                     <MenuItem Header="Настройки" Click="OpenSettings_Click" Style="{StaticResource SubMenuItem}"/>
                     <MenuItem Header="Смена пароля" Click="ChangePassword_Click" Style="{StaticResource SubMenuItem}"/>
+                </MenuItem>
+
+                <MenuItem Header="Документы">
+                    <MenuItem Header="Запросы" Click="InputRequest_Click" Style="{StaticResource SubMenuItem}"/>
                 </MenuItem>
 
                 <MenuItem Header="Аналитика" Tag="Аналитика" Name="AnalyticsMenuItem" Click="OpenAnalytics_Click"/>
@@ -212,7 +215,6 @@
                 <MenuItem Header="Справка">
                     <MenuItem Header="Руководство пользователя" Tag="Руководство пользователя" Click="OpenPage_Click"/>
                     <MenuItem Header="О программе" Tag="О программе" Click="OpenPage_Click"/>
-
                 </MenuItem>
                 <MenuItem Header="Выполнить" Margin="1" Command="{Binding RunCommand}"/>
             </Menu>

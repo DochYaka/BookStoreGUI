@@ -1,5 +1,6 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using System.Windows.Controls;
+using csharp_DBCourseWork_sem5.Views;
 
 namespace csharp_DBCourseWork_sem5.Services
 {
