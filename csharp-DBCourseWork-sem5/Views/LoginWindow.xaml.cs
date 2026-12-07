@@ -66,11 +66,6 @@ namespace csharp_DBCourseWork_sem5
                 vm.Password = ((PasswordBox)sender).Password;
         }
 
-        private void ChangePassword_Click(object sender, RoutedEventArgs e)
-        {
-            _navigation.ShowChangePassword();
-        }
-
         /// <summary>
         /// Смена цвета для Border
         /// </summary>

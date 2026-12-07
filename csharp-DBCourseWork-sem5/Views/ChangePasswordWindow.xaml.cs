@@ -1,5 +1,7 @@
-﻿using csharp_DBCourseWork_sem5.ViewModels;
+﻿using BookStore.Auth.Models.Interfaces;
+using csharp_DBCourseWork_sem5.ViewModels;
 using System.Windows;
+using System.Windows.Controls;
 
 namespace csharp_DBCourseWork_sem5
 {
@@ -18,17 +20,18 @@ namespace csharp_DBCourseWork_sem5
 
             vm.Succeeded += (_, _) =>
             {
-                MessageBox.Show("Пароль успешно изменен! Теперь вы можете войти с новым паролем.",
+                MessageBox.Show("Пароль успешно изменён! Теперь вы можете войти с новым паролем.",
                                 "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
                 Close();
             };
         }
 
-        private void Pwd_Changed(object sender, RoutedEventArgs e)
+        private void PasswordBox_PasswordChanged(object sender, RoutedEventArgs e)
         {
-            _vm.OldPassword = txtOldPassword.Password;
-            _vm.NewPassword = txtNewPassword.Password;
-            _vm.ConfirmPassword = txtConfirmPassword.Password;
+            if (DataContext is not ChangePasswordViewModel vm) return;
+            vm.OldPassword = txtOldPassword.Password;
+            vm.NewPassword = txtNewPassword.Password;
+            vm.ConfirmPassword = txtConfirmPassword.Password;
         }
     }
 }
