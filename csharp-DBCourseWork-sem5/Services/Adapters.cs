@@ -4,11 +4,6 @@ using System.Windows;
 
 namespace csharp_DBCourseWork_sem5.Services
 {
-    public class UserSessionAdapter : IUserSession
-    {
-        public string CurrentRole => UserSession._currentRole ?? string.Empty;
-    }
-
     public class WpfDialogService : IDialogService
     {
         public bool Confirm(string text, string title) =>

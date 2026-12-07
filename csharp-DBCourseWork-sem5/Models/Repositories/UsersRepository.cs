@@ -1,6 +1,8 @@
-﻿using csharp_DBCourseWork_sem5.Models.Entities;
-using csharp_DBCourseWork_sem5.Models.Interfaces;
+﻿using BookStore.Auth;
+using BookStore.Auth.Models.Interfaces;
+using BookStore.Auth.Sevices;
 using Microsoft.EntityFrameworkCore;
+using Npgsql;
 
 namespace csharp_DBCourseWork_sem5.Models.Repositories
 {
@@ -13,23 +15,60 @@ namespace csharp_DBCourseWork_sem5.Models.Repositories
             _factory = factory;
         }
 
-        public async Task<User?> GetUserByIdAsync(int id)
+        public async Task<User?> GetUserByLoginAsync(string login)
         {
-            await using var db = await _factory.CreateDbContextAsync();
-            return await db.Users.FirstOrDefaultAsync(u => u.Id == id);
-        }
+            try
+            {
+                await using var _db = await _factory.CreateDbContextAsync();
 
-        public async Task<User> GetUserByLoginAsync(string login)
-        {
-            await using var db = await _factory.CreateDbContextAsync();
-            return await db.Users.FirstOrDefaultAsync(u => u.Login == login);
+                return await _db.Users
+                    .Where(u => u.Login == login)
+                    .Select(u => new User 
+                    { 
+                        Id = u.Id, 
+                        Login = u.Login, 
+                        PasswordHash = u.PasswordHash,
+                        Salt = u.Salt
+                    })
+                    .FirstOrDefaultAsync();
+            }
+            catch (NpgsqlException ex) when (ex is not PostgresException)
+            {
+                throw new DatabaseUnavailableException("База данных недоступна.", ex);
+            }
+            catch (TimeoutException ex)
+            {
+                throw new DatabaseUnavailableException("Таймаут подключения к БД.", ex);
+            }
         }
 
         public async Task SaveUserAsync(User user)
         {
-            await using var db = await _factory.CreateDbContextAsync();
-            db.Entry(user).State = user.Id == default ? EntityState.Added : EntityState.Modified;
-            await db.SaveChangesAsync();
+            try
+            {
+                await using var db = await _factory.CreateDbContextAsync();
+
+                var entity = await db.Users.FirstOrDefaultAsync(u => u.Id == user.Id);
+                if (entity == null)
+                {
+                    entity = new Entities.User { Id = user.Id };
+                    db.Users.Add(entity);
+                }
+
+                entity.Login = user.Login;
+                entity.PasswordHash = user.PasswordHash;
+                entity.Salt = user.Salt;
+
+                await db.SaveChangesAsync();
+            }
+            catch (NpgsqlException ex) when (ex is not PostgresException)
+            {
+                throw new DatabaseUnavailableException("База данных недоступна.", ex);
+            }
+            catch (TimeoutException ex)
+            {
+                throw new DatabaseUnavailableException("Таймаут подключения к БД.", ex);
+            }
         }
     }
 }

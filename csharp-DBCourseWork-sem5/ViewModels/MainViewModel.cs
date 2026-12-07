@@ -1,4 +1,5 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+﻿using BookStore.Auth.Models.Interfaces;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using csharp_DBCourseWork_sem5.Models;
 using csharp_DBCourseWork_sem5.Models.Interfaces;
@@ -67,7 +68,6 @@ namespace csharp_DBCourseWork_sem5.ViewModels
 
         public bool IsKeyColumn(string columnName) => _primaryKey.Contains(columnName);
 
-        // === Горячие клавиши ===
         public ObservableCollection<HotkeySetting> Hotkeys { get; } = new();
 
         public MainViewModel(

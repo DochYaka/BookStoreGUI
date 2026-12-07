@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="BookStore.Auth/BookStore.Auth.csproj" Id="90c42bf2-afe2-41f9-a684-61f5d21f46cf" />
   <Project Path="csharp-DBCourseWork-sem5/csharp-DBCourseWork-sem5.csproj" />
 </Solution>

@@ -1,14 +1,13 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using csharp_DBCourseWork_sem5.Services;
-using csharp_DBCourseWork_sem5.Services.Users;
+using BookStore.Auth.Sevices;
+using BookStore.Auth.Models;
 
 namespace csharp_DBCourseWork_sem5.ViewModels
 {
     public partial class LoginViewModel : ObservableObject
     {
-        private readonly AuthService _authService;
-
         public event EventHandler? LoginSucceeded;
         public event EventHandler? LoginFailed;
         public event EventHandler? DbConnectFailed;
@@ -20,6 +19,8 @@ namespace csharp_DBCourseWork_sem5.ViewModels
         [ObservableProperty]
         private string _password = "";
 
+        private readonly AuthService _authService;
+
         public LoginViewModel(AuthService authService, DatabaseWarmupService warmupService)
         {
             _authService = authService;
@@ -30,7 +31,7 @@ namespace csharp_DBCourseWork_sem5.ViewModels
         [RelayCommand]
         private async Task LoginAsync()
         {
-            LoginResult res;
+            AuthResult res;
             try
             {
                 res = await _authService.TryLogin(UserName, Password);
@@ -41,21 +42,18 @@ namespace csharp_DBCourseWork_sem5.ViewModels
                 return;
             }
 
-            switch (res)
+            if (res.Success)
             {
-                case LoginResult.Success:
-                    LoginSucceeded?.Invoke(this, EventArgs.Empty);
-                    break;
-                case LoginResult.InvalidCredentials:
-                    LoginFailed?.Invoke(this, EventArgs.Empty);
-                    break;
-                case LoginResult.DatabaseUnavailable:
-                    DbConnectFailed?.Invoke(this, EventArgs.Empty);
-                    break;
-                default:
-                    UnknownError?.Invoke(this, EventArgs.Empty);
-                    break;
+                LoginSucceeded?.Invoke(this, EventArgs.Empty);
+                return;
             }
+
+            if (res.ErrorKind == AuthErrorKind.DatabaseUnavailable)
+                DbConnectFailed?.Invoke(this, EventArgs.Empty);
+            else if (res.ErrorKind == AuthErrorKind.InvalidCredentials)
+                LoginFailed?.Invoke(this, EventArgs.Empty);
+            else
+                UnknownError?.Invoke(this, EventArgs.Empty);
         }
     }
 }

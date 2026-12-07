@@ -42,6 +42,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\BookStore.Auth\BookStore.Auth.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Resource Include="Images\bx--power-off.png" />
     <Resource Include="Images\LockIcon.png" />
     <Resource Include="Images\LogWinBack.jpg" />
