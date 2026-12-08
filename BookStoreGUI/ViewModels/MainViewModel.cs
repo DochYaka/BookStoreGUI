@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using BookStoreGUI.Models;
 using BookStoreGUI.Models.Interfaces;
+using BookStoreGUI.Services;
 using BookStoreGUI.Services.Themes;
 using Npgsql;
 using System.Collections.ObjectModel;
@@ -33,16 +34,28 @@ namespace BookStoreGUI.ViewModels
         public ObservableCollection<TableInfo> ReferenceTables { get; } = new();
         public ObservableCollection<TableInfo> OtherTables { get; } = new();
 
+        // Информация о пользователе для верхней панели.
+        public string CurrentUserLogin => string.IsNullOrWhiteSpace(_session.Login)
+            ? "Неизвестный пользователь"
+            : _session.Login;
+
+        public string CurrentUserRole => RoleDisplayNames.Translate(_session.CurrentRole);
+
         [ObservableProperty] private DataView? _tableData;
 
+        // Рабочая область скрыта, пока пользователь не выберет таблицу
+        // или не выполнит SQL-запрос.
         [ObservableProperty]
         [NotifyPropertyChangedFor(nameof(IsWorkspaceVisible))]
         private bool _isDataGridVisible;
 
+        // SQL-редактор показывается только после выбора конструктора/запроса.
         [ObservableProperty]
         [NotifyPropertyChangedFor(nameof(IsWorkspaceVisible))]
         private bool _isSqlEditorVisible;
 
+        // Вкладки вывода показываются, когда пользователь выбрал таблицу
+        // или открыл SQL-редактор/конструктор запроса.
         public bool IsWorkspaceVisible => IsDataGridVisible || IsSqlEditorVisible;
 
         [ObservableProperty] private TableInfo? _selectedTable;

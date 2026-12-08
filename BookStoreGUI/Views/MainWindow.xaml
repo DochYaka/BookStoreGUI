@@ -30,8 +30,9 @@
 
         <GridSplitter Grid.Row="2" Height="6"
             HorizontalAlignment="Stretch" VerticalAlignment="Center"
-            ResizeDirection="Rows" ResizeBehavior="PreviousAndNext" Visibility="{Binding IsWorkspaceVisible, Converter={StaticResource BoolToVis}}"
-            Background="{DynamicResource SplitterBackground}" Cursor="SizeNS"/>
+            ResizeDirection="Rows" ResizeBehavior="PreviousAndNext"
+            Background="{DynamicResource SplitterBackground}" Cursor="SizeNS"
+            Visibility="{Binding IsWorkspaceVisible, Converter={StaticResource BoolToVis}}"/>
 
         <Border x:Name="SqlEditorBorder" Grid.Row="1"
                 Background="{DynamicResource SqlEditorBackground}"
@@ -174,19 +175,38 @@
 
         </TabControl>
 
-        <StackPanel Background="{DynamicResource TopBarBackground}" Height="60" Grid.Row="0">
-            <Button Foreground="{DynamicResource WindowText}" Style="{StaticResource RoundedButton}"
-                HorizontalAlignment="Right" Background="Transparent"
-                Click="Close_Click" IsCancel="True" Height="35"
-                FontSize="{DynamicResource FontSizeSmall}">
-                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <Image Source="/Images/bx--power-off.png" Width="18" Height="18"
-                           Margin="0,0,6,0" VerticalAlignment="Center"/>
-                    <TextBlock Text="Выход" VerticalAlignment="Center"/>
-                </StackPanel>
-            </Button>
+        <Grid Background="{DynamicResource TopBarBackground}" Height="65" Grid.Row="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="32"/>
+                <RowDefinition Height="33"/>
+            </Grid.RowDefinitions>
 
-            <Menu Grid.Row="0" Height="{DynamicResource MenuHeight}">
+            <!-- Верхняя строка: текущий пользователь, роль и дата/время -->
+            <Grid Grid.Row="0" Margin="8,0,8,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="Пользователь:" FontWeight="SemiBold"
+                               Foreground="{DynamicResource WindowText}" VerticalAlignment="Center"/>
+                    <TextBlock Text="{Binding CurrentUserLogin}" Margin="5,0,12,0"
+                               Foreground="{DynamicResource WindowText}" VerticalAlignment="Center"/>
+                    <TextBlock Text="Роль:" FontWeight="SemiBold"
+                               Foreground="{DynamicResource WindowText}" VerticalAlignment="Center"/>
+                    <TextBlock Text="{Binding CurrentUserRole}" Margin="5,0,0,0"
+                               Foreground="{DynamicResource WindowText}" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <TextBlock x:Name="CurrentTimeText" Grid.Column="1" Margin="12,0,12,0"
+                           Foreground="{DynamicResource WindowText}" VerticalAlignment="Center"
+                           FontSize="{DynamicResource FontSizeSmall}"/>
+
+
+            </Grid>
+
+            <Menu Grid.Row="1" Height="{DynamicResource MenuHeight}">
                 <MenuItem Header="Справочники" ItemsSource="{Binding ReferenceTables}"
                     ItemContainerStyle="{StaticResource TableMenuItemStyle}">
                     <MenuItem.ItemTemplate>
@@ -226,7 +246,7 @@
                 </MenuItem>
                 <MenuItem Header="Выполнить" Margin="1" Command="{Binding RunCommand}"/>
             </Menu>
-        </StackPanel>
+        </Grid>
 
         <Frame Grid.Row="1" Grid.RowSpan="3" Name="fmPage"
                NavigationUIVisibility="Hidden" Visibility="Collapsed" Panel.ZIndex="3"

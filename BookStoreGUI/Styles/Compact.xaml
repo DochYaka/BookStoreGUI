@@ -12,5 +12,6 @@
     <Thickness x:Key="ToolbarButtonMargin">1</Thickness>
     <Thickness x:Key="ToolbarMargin">2,0,0,0</Thickness>
     <sys:Double x:Key="MenuHeight">21</sys:Double>
+    <sys:Double x:Key="HeaderHeight">39</sys:Double>
 
 </ResourceDictionary>

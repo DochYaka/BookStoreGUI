@@ -10,6 +10,7 @@ using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Documents;
 using System.Windows.Input;
+using System.Windows.Threading;
 
 namespace BookStoreGUI
 {
@@ -18,6 +19,7 @@ namespace BookStoreGUI
         private readonly IPageService _pages;
         private readonly INavigationService _navigation;
         private AnalyticsWindow? _analyticsWindow;
+        private readonly DispatcherTimer _clockTimer = new() { Interval = TimeSpan.FromSeconds(1) };
 
         public MainWindow(MainViewModel vm, INavigationService navigation, IPageService pages)
         {
@@ -27,6 +29,11 @@ namespace BookStoreGUI
             _navigation = navigation;
 
             DataContext = vm;
+
+            UpdateClock();
+            _clockTimer.Tick += (_, _) => UpdateClock();
+            Loaded += (_, _) => _clockTimer.Start();
+            Closed += (_, _) => _clockTimer.Stop();
 
             vm.LoadDataFailed += OnLoadDataFailed;
             vm.ConnectionFailed += OnConnectionFailed;
@@ -49,6 +56,12 @@ namespace BookStoreGUI
             Loaded += (_, _) => vm.Initialize();
 
             Closing += (_, _) => navigation.ShowLogin();
+        }
+
+        private void UpdateClock()
+        {
+            if (CurrentTimeText != null)
+                CurrentTimeText.Text = DateTime.Now.ToString("dd.MM.yyyy  HH:mm:ss");
         }
 
         private void OnThemeChanged() => dgData.Items.Refresh();
