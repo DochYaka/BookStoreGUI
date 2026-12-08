@@ -7,7 +7,8 @@
         xmlns:vm="clr-namespace:BookStoreGUI.ViewModels"
         mc:Ignorable="d"
         Title="LoginWindow" Height="450" Width="450" WindowStyle="None"
-        FontFamily="Bahnschrift" WindowStartupLocation="CenterScreen" ResizeMode="NoResize" Visibility="Visible">
+        FontFamily="Bahnschrift" FontSize="13"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize" Visibility="Visible">
     <Window.InputBindings>
         <KeyBinding Gesture="Enter" Command="{Binding LoginCommand}"/>
     </Window.InputBindings>
@@ -38,7 +39,7 @@
                         <TextBox Background="Transparent" BorderThickness="0" Foreground="White"
                             MinHeight="30" Height="40" MinWidth="150" MaxWidth="150"
                             Text="{Binding UserName, UpdateSourceTrigger=PropertyChanged}"
-                            FontSize="{DynamicResource FontSizeBody}"
+                            FontSize="13"
                             VerticalContentAlignment="Center" ToolTip="Введите логин" Name="txtLogin"/>
                     </Border>
                 </WrapPanel>
@@ -51,14 +52,14 @@
                             <PasswordBox x:Name="passwordBox"
                                  Background="Transparent" BorderThickness="0" Foreground="White"
                                  MinHeight="30" Height="40" MinWidth="150" MaxWidth="150"
-                                 FontSize="{DynamicResource FontSizeBody}"
+                                 FontSize="13"
                                  VerticalContentAlignment="Center" ToolTip="Введите пароль"
                                  PasswordChanged="PasswordBox_PasswordChanged"/>
 
                             <TextBox x:Name="passwordVisible"
                                  Background="Transparent" BorderThickness="0" Foreground="White"
                                  MinHeight="30" Height="40" MinWidth="150" MaxWidth="150"
-                                 FontSize="{DynamicResource FontSizeBody}"
+                                 FontSize="13"
                                  VerticalContentAlignment="Center"
                                  Visibility="Collapsed"
                                  TextChanged="PasswordVisible_TextChanged"/>
@@ -102,7 +103,7 @@
                 </Border.InputBindings>
 
                 <TextBlock Text="Войти" Foreground="White"
-                           FontSize="{DynamicResource FontSizeH3}"
+                           FontSize="16"
                            HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Border>
         </Grid>
@@ -111,7 +112,7 @@
             <Button Foreground="{DynamicResource WindowText}" Style="{StaticResource RoundedButton}"
                 HorizontalAlignment="Right" Background="Transparent" Content="⨉"
                 Click="Close_Click" IsCancel="True" Height="35"
-                FontSize="{DynamicResource FontSizeSmall}">
+                FontSize="11">
             </Button>
         </StackPanel>
 

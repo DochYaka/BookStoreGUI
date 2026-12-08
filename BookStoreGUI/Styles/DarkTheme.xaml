@@ -8,14 +8,8 @@
     <SolidColorBrush x:Key="DocumentTableBorder" Color="#55FFFFFF"/>
     <SolidColorBrush x:Key="DocumentTableHeaderForeground" Color="White"/>
 
-    <!-- ===================== Типографика ===================== -->
-    <sys:Double x:Key="FontSizeH1">24</sys:Double>
-    <sys:Double x:Key="FontSizeH2">18</sys:Double>
-    <sys:Double x:Key="FontSizeH3">15</sys:Double>
-    <sys:Double x:Key="FontSizeBody">14</sys:Double>
-    <sys:Double x:Key="FontSizeSmall">12</sys:Double>
-    <sys:Double x:Key="FontSizeMono">13</sys:Double>
-    
+    <!-- ===================== Типографика =====================
+         FontSize* задаются FontScaleService. Здесь только FontFamily. -->
     <FontFamily x:Key="AppFontFamily">Bahnschrift</FontFamily>
 
     <!-- ===================== Плотность (по умолчанию) ===================== -->
@@ -25,10 +19,8 @@
     <Thickness x:Key="DataGridHeaderPadding">5</Thickness>
     <Thickness x:Key="MenuItemPadding">8,4</Thickness>
     <Thickness x:Key="TabItemPadding">10,2</Thickness>
-    <sys:Double x:Key="ToolbarButtonSize">30</sys:Double>
     <Thickness x:Key="ToolbarButtonMargin">2</Thickness>
     <Thickness x:Key="ToolbarMargin">5,0,0,0</Thickness>
-    <sys:Double x:Key="MenuHeight">25</sys:Double>
 
     <!-- ===================== Базовые / окно ===================== -->
     <SolidColorBrush x:Key="MainBackground" Color="#FF222121"/>
@@ -75,7 +67,7 @@
     <SolidColorBrush x:Key="TabItemBackground" Color="#FF1B1B1B"/>
     <SolidColorBrush x:Key="TabItemForeground" Color="White"/>
 
-    <!-- ===================== Карточки / заголовки ===================== -->
+    <!-- ===================== Карточки / заголовки (аналитика — не масштабируется) ===================== -->
     <SolidColorBrush x:Key="CardBackground" Color="#FF2D2D2D"/>
     <SolidColorBrush x:Key="CardLabelForeground" Color="#FFB0B0B0"/>
     <SolidColorBrush x:Key="CardValueForeground" Color="White"/>
@@ -187,13 +179,13 @@
     <Style x:Key="MainTabControl" TargetType="TabControl">
         <Setter Property="Background" Value="{StaticResource MainBackground}"/>
         <Setter Property="Foreground" Value="{StaticResource WindowText}"/>
-        <Setter Property="FontSize" Value="18"/>
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeH3}"/>
         <Setter Property="BorderThickness" Value="0"/>
     </Style>
 
     <Style TargetType="TabControl">
         <Setter Property="Background" Value="{StaticResource TabContentBackground}"/>
-        <Setter Property="FontSize" Value="10"/>
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeSmall}"/>
         <Setter Property="BorderThickness" Value="0"/>
         <Setter Property="Template">
             <Setter.Value>
@@ -220,7 +212,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="TabItem">
-                    <Border x:Name="Bd" Background="{StaticResource TabItemBackground}" Padding="10,2" BorderThickness="0">
+                    <Border x:Name="Bd" Background="{StaticResource TabItemBackground}" Padding="{DynamicResource TabItemPadding}" BorderThickness="0">
                         <ContentPresenter ContentSource="Header" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>
                 </ControlTemplate>
@@ -230,9 +222,10 @@
 
     <!-- ===================== DataGrid ===================== -->
     <Style x:Key="MainDataGrid" TargetType="{x:Type DataGrid}">
-        <Setter Property="RowHeight" Value="25"/>
-        <Setter Property="ColumnHeaderHeight" Value="29"/>
-        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="RowHeight" Value="NaN"/>
+        <Setter Property="MinRowHeight" Value="{DynamicResource DataGridRowMinHeight}"/>
+        <Setter Property="ColumnHeaderHeight" Value="NaN"/>
+        <Setter Property="FontSize" Value="{DynamicResource DataGridFontSize}"/>
         <Setter Property="FontFamily" Value="Segoe UI"/>
         <Setter Property="Foreground" Value="{StaticResource WindowText}"/>
         <Setter Property="Background" Value="{StaticResource MainBackground}"/>
@@ -261,7 +254,7 @@
     </Style>
 
     <Style TargetType="{x:Type DataGridCell}">
-        <Setter Property="Padding" Value="5,2"/>
+        <Setter Property="Padding" Value="{DynamicResource DataGridCellPadding}"/>
         <Setter Property="Foreground" Value="{StaticResource WindowText}"/>
         <Setter Property="Background" Value="Transparent"/>
         <Setter Property="BorderBrush" Value="#FF555555"/>
@@ -302,8 +295,8 @@
         <Setter Property="Foreground" Value="{StaticResource DataGridHeaderForeground}"/>
         <Setter Property="Background" Value="{StaticResource DataGridHeaderBackground}"/>
         <Setter Property="FontWeight" Value="SemiBold"/>
-        <Setter Property="FontSize" Value="12"/>
-        <Setter Property="Padding" Value="6,4"/>
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeSmall}"/>
+        <Setter Property="Padding" Value="{DynamicResource DataGridHeaderPadding}"/>
         <Setter Property="HorizontalContentAlignment" Value="Left"/>
         <Setter Property="VerticalContentAlignment" Value="Center"/>
         <Setter Property="BorderBrush" Value="{StaticResource DataGridHeaderBorder}"/>
@@ -315,6 +308,7 @@
         <Setter Property="Background" Value="Transparent"/>
         <Setter Property="Foreground" Value="{StaticResource WindowText}"/>
         <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeMono}"/>
     </Style>
 
     <!-- ===================== Кнопки ===================== -->
@@ -407,7 +401,7 @@
         </Style.Triggers>
     </Style>
 
-    <!-- ===================== Карточки / заголовки ===================== -->
+    <!-- ===================== Карточки / заголовки (аналитика) ===================== -->
     <Style x:Key="Card" TargetType="Border">
         <Setter Property="Background" Value="{StaticResource CardBackground}"/>
         <Setter Property="CornerRadius" Value="8"/>
@@ -438,7 +432,7 @@
         <Setter Property="Margin" Value="0,0,0,8"/>
     </Style>
 
-    <!-- ===================== Логин-панель ===================== -->
+    <!-- ===================== Логин-панель (литералы — не масштабируется) ===================== -->
     <Style x:Key="LoginPanelStyle" TargetType="Border">
         <Setter Property="CornerRadius" Value="10"/>
         <Setter Property="BorderThickness" Value="2.5"/>

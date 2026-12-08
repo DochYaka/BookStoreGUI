@@ -32,6 +32,7 @@ namespace BookStoreGUI
             {
                 var settings = AppSettings.Load();
                 ThemeService.SetDensity(settings.IsCompact);
+                FontScaleService.SetFontScale(settings.FontScale);
 
                 var services = new ServiceCollection();
                 ConfigureServices(services);
@@ -50,7 +51,6 @@ namespace BookStoreGUI
                                 MessageBoxButton.OK, MessageBoxImage.Error);
                 Shutdown();
             }
-
         }
 
         private void ApplyTheme()
@@ -68,6 +68,8 @@ namespace BookStoreGUI
 
                 Resources.MergedDictionaries.Add(
                     new ResourceDictionary { Source = new Uri(themePath, UriKind.Relative) });
+
+                FontScaleService.SetFontScale(settings.FontScale);
             }
             catch (Exception ex)
             {
@@ -77,18 +79,14 @@ namespace BookStoreGUI
 
         private static void ConfigureServices(IServiceCollection services)
         {
-            // База данных: фабрика
             services.AddDbContextFactory<AppDbContext>(options =>
                 options.UseNpgsql(ConnectionString));
 
-            // Репозитории
             services.AddSingleton<ITableCatalogRepository, TableCatalogRepository>();
             services.AddSingleton<ITableDataRepository, TableDataRepository>();
 
-            // Сервисы
             services.AddSingleton<IRowValidator, RowValidator>();
             services.AddSingleton<ISearchService, SearchService>();
-            //services.AddSingleton<IExportService, ExcelExportService>();
             services.AddSingleton<IExportService, CSVExportService>();
             services.AddSingleton<IDialogService, WpfDialogService>();
             services.AddTransient<IUsersRepository, UsersRepository>();
@@ -102,7 +100,6 @@ namespace BookStoreGUI
             services.AddSingleton<IAnalyticsService, AnalyticsService>();
             services.AddSingleton<IPageService, PageService>();
 
-            // ViewModel и окна
             services.AddTransient<LoginViewModel>();
             services.AddTransient<LoginWindow>();
             services.AddTransient<MainViewModel>();
