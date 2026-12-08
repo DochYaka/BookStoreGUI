@@ -167,7 +167,7 @@ namespace BookStoreGUI.ViewModels
                 TableData = dt.DefaultView;
                 _loadedTable = null;
 
-                ShowMessage($"Выполнено успешно.\nСтрок: {dt.Rows.Count}\nВремя: {sw.ElapsedMilliseconds} мс", isError: false);
+                ShowMessage($"Выполнено успешно.\nСтрок: {dt.Rows.Count}\nСтолбцов: {dt.Columns.Count}\nВремя: {sw.ElapsedMilliseconds} мс", isError: false);
                 SelectedTabIndex = 0;
             }
             catch (Exception ex)

@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "BookStore.Auth": {
+      "commandName": "Project",
+      "debugEngines": "managed-dotnet"
+    }
+  }
+}

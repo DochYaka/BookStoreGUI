@@ -29,9 +29,9 @@
 
             <Rectangle Fill="#80FFFFFF" Width="300" Height="200" Grid.Column="1" Grid.Row="1" RadiusX="20" RadiusY="20"
                    VerticalAlignment="Top" Margin="0 40 0 0"/>
-            <StackPanel Grid.Column="1" Grid.Row="1" Height="auto" Width="260" Margin="0 50 0 0" VerticalAlignment="Top">
+            <StackPanel Grid.Column="1" Grid.Row="1" Height="auto" Width="300" Margin="0 50 0 0" VerticalAlignment="Top">
                 <Image Source="/Images/UserIcon.png" Height="64" Width="64" Margin="5"/>
-                <WrapPanel HorizontalAlignment="Center">
+                <WrapPanel HorizontalAlignment="Stretch" Margin="20 0 0 0">
                     <Image Source="/Images/UserIcon2.png" Height="40" Width="40"/>
 
                     <Border CornerRadius="10" BorderThickness="2.5" BorderBrush="White" Padding="8,0" Margin="3">
@@ -47,11 +47,30 @@
                     <Image Source="/Images/LockIcon.png" Height="40" Width="40"/>
 
                     <Border CornerRadius="10" BorderThickness="2.5" BorderBrush="White" Padding="8,0" Margin="3">
-                        <PasswordBox Background="Transparent" BorderThickness="0" Foreground="White"
-                             MinHeight="30" Height="40" MinWidth="150" MaxWidth="150"
-                             FontSize="{DynamicResource FontSizeBody}"
-                             VerticalContentAlignment="Center" ToolTip="Введите пароль" PasswordChanged="PasswordBox_PasswordChanged"/>
+                        <Grid>
+                            <PasswordBox x:Name="passwordBox"
+                                 Background="Transparent" BorderThickness="0" Foreground="White"
+                                 MinHeight="30" Height="40" MinWidth="150" MaxWidth="150"
+                                 FontSize="{DynamicResource FontSizeBody}"
+                                 VerticalContentAlignment="Center" ToolTip="Введите пароль"
+                                 PasswordChanged="PasswordBox_PasswordChanged"/>
+
+                            <TextBox x:Name="passwordVisible"
+                                 Background="Transparent" BorderThickness="0" Foreground="White"
+                                 MinHeight="30" Height="40" MinWidth="150" MaxWidth="150"
+                                 FontSize="{DynamicResource FontSizeBody}"
+                                 VerticalContentAlignment="Center"
+                                 Visibility="Collapsed"
+                                 TextChanged="PasswordVisible_TextChanged"/>
+                        </Grid>
                     </Border>
+
+                    <ToggleButton x:Name="toggleShow"
+                        Content="eye"
+                        Width="40" Height="40" Margin="3"
+                        VerticalContentAlignment="Center" HorizontalContentAlignment="Center"
+                        ToolTip="Показать/скрыть пароль"
+                        Checked="ToggleShow_Checked" Unchecked="ToggleShow_Unchecked"/>
                 </WrapPanel>
             </StackPanel>
 

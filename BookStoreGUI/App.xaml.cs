@@ -88,7 +88,8 @@ namespace BookStoreGUI
             // Сервисы
             services.AddSingleton<IRowValidator, RowValidator>();
             services.AddSingleton<ISearchService, SearchService>();
-            services.AddSingleton<IExportService, ExcelExportService>();
+            //services.AddSingleton<IExportService, ExcelExportService>();
+            services.AddSingleton<IExportService, CSVExportService>();
             services.AddSingleton<IDialogService, WpfDialogService>();
             services.AddTransient<IUsersRepository, UsersRepository>();
             services.AddSingleton<INavigationService, WindowNavigationService>();

@@ -20,8 +20,13 @@ namespace BookStoreGUI.Services
             MessageBox.Show(text, title, MessageBoxButton.OK, MessageBoxImage.Error);
     }
 
-    public class ExcelExportService : IExportService
+    //public class ExcelExportService : IExportService
+    //{
+    //    public void Export(DataView data, string prefix) => ExportToExcel.Export(data, prefix);
+    //}
+
+    public class CSVExportService : IExportService
     {
-        public void Export(DataView data, string prefix) => ExportToExcel.Export(data, prefix);
+        public void Export(DataView data, string prefix) => ExportToCSV.ExportCsv(data, prefix);
     }
 }

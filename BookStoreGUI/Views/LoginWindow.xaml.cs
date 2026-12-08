@@ -64,6 +64,11 @@ namespace BookStoreGUI
         {
             if (DataContext is LoginViewModel vm)
                 vm.Password = ((PasswordBox)sender).Password;
+
+            if (_syncing || passwordVisible.Visibility != Visibility.Visible) return;
+            _syncing = true;
+            passwordVisible.Text = passwordBox.Password;
+            _syncing = false;
         }
 
         /// <summary>
@@ -104,6 +109,32 @@ namespace BookStoreGUI
         {
             var settingsWindow = new SettingsWindow();
             settingsWindow.ShowDialog();
+        }
+
+        private bool _syncing;
+
+        private void PasswordVisible_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            if (_syncing || passwordVisible.Visibility != Visibility.Visible) 
+                return;
+
+            _syncing = true;
+            passwordBox.Password = passwordVisible.Text;
+            _syncing = false;
+        }
+
+        private void ToggleShow_Checked(object sender, RoutedEventArgs e)
+        {
+            passwordVisible.Text = passwordBox.Password;
+            passwordVisible.Visibility = Visibility.Visible;
+            passwordBox.Visibility = Visibility.Collapsed;
+        }
+
+        private void ToggleShow_Unchecked(object sender, RoutedEventArgs e)
+        {
+            passwordBox.Password = passwordVisible.Text;
+            passwordBox.Visibility = Visibility.Visible;
+            passwordVisible.Visibility = Visibility.Collapsed;
         }
     }
 }
