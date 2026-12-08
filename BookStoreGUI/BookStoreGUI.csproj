@@ -15,6 +15,8 @@
     <None Remove="Images\akar-icons--eye-closed.png" />
     <None Remove="Images\akar-icons--eye-open.png" />
     <None Remove="Images\bx--power-off.png" />
+    <None Remove="Images\DarkThemeBooks.jpg" />
+    <None Remove="Images\LightThemeBooks.jpg" />
     <None Remove="Images\LockIcon.png" />
     <None Remove="Images\LogWinBack.jpg" />
     <None Remove="Images\MainWinBack.jpg" />
@@ -59,6 +61,8 @@
   <ItemGroup>
     <Resource Include="Images\akar-icons--eye-closed.png" />
     <Resource Include="Images\akar-icons--eye-open.png" />
+    <Resource Include="Images\DarkThemeBooks.jpg" />
+    <Resource Include="Images\LightThemeBooks.jpg" />
     <Resource Include="Images\LockIcon.png" />
     <Resource Include="Images\LogWinBack.jpg" />
     <Resource Include="Images\MainWinBack.jpg" />
