@@ -11,14 +11,10 @@ namespace BookStoreGUI
     public partial class SettingsWindow : Window
     {
         private readonly ObservableCollection<HotkeySetting> _hotkeys;
-        private readonly bool _themeWasChanged;
-        private readonly bool _densityWasChanged;
         private readonly bool _initialDark;
         private readonly bool _initialCompact;
+        private readonly double _initialFontScale;
 
-        /// <summary>
-        /// Загружает настройки приложения и подготавливает элементы управления окна настроек.
-        /// </summary>
         /// <summary>
         /// Загружает текущие настройки и заполняет элементы управления окна.
         /// </summary>
@@ -29,16 +25,23 @@ namespace BookStoreGUI
             var s = AppSettings.Load();
             _initialDark = s.IsDarkTheme;
             _initialCompact = s.IsCompact;
+            _initialFontScale = s.FontScale;
 
             chkDarkTheme.IsChecked = s.IsDarkTheme;
             chkCompact.IsChecked = s.IsCompact;
+            sldFontScale.Value = s.FontScale;
 
             _hotkeys = new ObservableCollection<HotkeySetting>(
                 s.Hotkeys.Select(h => new HotkeySetting { Action = h.Action, Gesture = h.Gesture }));
             icHotkeys.ItemsSource = _hotkeys;
+        }
 
-            _themeWasChanged = false;
-            _densityWasChanged = false;
+        /// <summary>
+        /// Живой предпросмотр масштаба шрифта.
+        /// </summary>
+        private void sldFontScale_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
+        {
+            FontScaleService.SetFontScale(e.NewValue);
         }
 
         // === Захват комбинации ===
@@ -52,7 +55,6 @@ namespace BookStoreGUI
 
             var key = e.Key == Key.System ? e.SystemKey : e.Key;
 
-            // Одиночные модификаторы игнорируем — ждём «настоящую» клавишу
             if (key is Key.LeftCtrl or Key.RightCtrl
                      or Key.LeftShift or Key.RightShift
                      or Key.LeftAlt or Key.RightAlt
@@ -108,7 +110,8 @@ namespace BookStoreGUI
 
         // === Сохранение ===
         /// <summary>
-        /// Проверяет и сохраняет настройки, а затем применяет изменения темы и плотности интерфейса.
+        /// Проверяет и сохраняет настройки, а затем применяет изменения темы,
+        /// плотности интерфейса и масштаба шрифта.
         /// </summary>
         private void btnSave_Click(object sender, RoutedEventArgs e)
         {
@@ -123,6 +126,7 @@ namespace BookStoreGUI
             var s = AppSettings.Load();
             s.IsDarkTheme = chkDarkTheme.IsChecked == true;
             s.IsCompact = chkCompact.IsChecked == true;
+            s.FontScale = sldFontScale.Value;
             s.Hotkeys = _hotkeys
                 .Where(h => !string.IsNullOrWhiteSpace(h.Gesture) || !string.IsNullOrWhiteSpace(h.Action))
                 .Select(h => new HotkeySetting { Action = h.Action, Gesture = h.Gesture })
@@ -135,15 +139,19 @@ namespace BookStoreGUI
             if (s.IsCompact != _initialCompact)
                 ThemeService.SetDensity(s.IsCompact);
 
+            if (Math.Abs(s.FontScale - _initialFontScale) > 0.001)
+                FontScaleService.SetFontScale(s.FontScale);
+
             DialogResult = true;
             Close();
         }
 
         /// <summary>
-        /// Отменяет изменения настроек и закрывает окно.
+        /// Отменяет изменения и откатывает живой предпросмотр масштаба.
         /// </summary>
         private void Cancel_Click(object sender, RoutedEventArgs e)
         {
+            FontScaleService.SetFontScale(_initialFontScale);
             DialogResult = false;
             Close();
         }

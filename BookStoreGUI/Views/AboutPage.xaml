@@ -6,7 +6,7 @@
       xmlns:local="clr-namespace:BookStoreGUI"
       mc:Ignorable="d"
       d:DesignHeight="450" d:DesignWidth="800"
-      Title="AboutPage" FontFamily="Bahnschrift"
+      Title="AboutPage" FontFamily="Bahnschrift" FontSize="{DynamicResource FontSizeBody}"
       Background="{DynamicResource MainBackground}">
 
     <Grid Background="{DynamicResource MainBackground}">

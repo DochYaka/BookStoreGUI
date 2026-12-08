@@ -32,6 +32,8 @@ namespace BookStoreGUI.Services
 
             foreach (Window w in Application.Current.Windows)
                 w.InvalidateVisual();
+
+            FontScaleService.SetFontScale(AppSettings.Load().FontScale);
         }
 
         public static void SetDensity(bool compact)
@@ -58,6 +60,8 @@ namespace BookStoreGUI.Services
 
             foreach (Window w in Application.Current.Windows)
                 w.InvalidateVisual();
+
+            FontScaleService.SetFontScale(AppSettings.Load().FontScale);
         }
     }
 }
