@@ -259,33 +259,26 @@
 
     <!-- ===================== DataGrid ===================== -->
 
-    <Style x:Key="MainDataGrid" TargetType="DataGrid">
+    <Style x:Key="MainDataGrid" TargetType="{x:Type DataGrid}">
         <Setter Property="RowHeight" Value="25"/>
         <Setter Property="ColumnHeaderHeight" Value="29"/>
         <Setter Property="FontSize" Value="12"/>
         <Setter Property="FontFamily" Value="Segoe UI"/>
-
         <Setter Property="Foreground" Value="{StaticResource WindowText}"/>
         <Setter Property="Background" Value="#FFFFFFFF"/>
         <Setter Property="RowBackground" Value="#FFFFFFFF"/>
-        <Setter Property="AlternatingRowBackground"
-            Value="{StaticResource AlternatingRowBackground}"/>
+        <Setter Property="AlternatingRowBackground" Value="{StaticResource AlternatingRowBackground}"/>
         <Setter Property="AlternationCount" Value="2"/>
-
         <Setter Property="GridLinesVisibility" Value="All"/>
         <Setter Property="HorizontalGridLinesBrush" Value="#FFD0D0D0"/>
         <Setter Property="VerticalGridLinesBrush" Value="#FFD0D0D0"/>
-
         <Setter Property="BorderBrush" Value="#FFAAAAAA"/>
         <Setter Property="BorderThickness" Value="1"/>
-
+        <Setter Property="HeadersVisibility" Value="All"/>
+        <Setter Property="RowHeaderWidth" Value="24"/>
         <Setter Property="CanUserResizeColumns" Value="True"/>
         <Setter Property="CanUserReorderColumns" Value="True"/>
         <Setter Property="CanUserSortColumns" Value="True"/>
-
-        <Setter Property="HeadersVisibility" Value="All"/>
-        <Setter Property="RowHeaderWidth" Value="24"/>
-        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
     </Style>
 
     <Style x:Key="MainDataGridRowStyle" TargetType="DataGridRow">
@@ -298,20 +291,18 @@
     </Style>
 
 
-    <Style TargetType="DataGridCell">
+    <Style TargetType="{x:Type DataGridCell}">
         <Setter Property="Padding" Value="5,2"/>
         <Setter Property="Foreground" Value="{StaticResource WindowText}"/>
         <Setter Property="Background" Value="Transparent"/>
         <Setter Property="BorderBrush" Value="#FFD0D0D0"/>
         <Setter Property="BorderThickness" Value="0,0,1,1"/>
         <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
-
         <Style.Triggers>
             <Trigger Property="IsSelected" Value="True">
                 <Setter Property="Background" Value="#FFCCE5FF"/>
                 <Setter Property="Foreground" Value="#FF000000"/>
             </Trigger>
-
             <Trigger Property="IsEditing" Value="True">
                 <Setter Property="Background" Value="#FFFFFFCC"/>
                 <Setter Property="BorderBrush" Value="#FF0078D4"/>
@@ -339,7 +330,7 @@
     </Style>
 
 
-    <Style TargetType="DataGridColumnHeader">
+    <Style TargetType="{x:Type DataGridColumnHeader}">
         <Setter Property="Foreground" Value="#FF222222"/>
         <Setter Property="Background" Value="#FFE5E5E5"/>
         <Setter Property="FontWeight" Value="SemiBold"/>
