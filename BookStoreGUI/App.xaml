@@ -8,11 +8,9 @@
 
             <Style TargetType="Window">
                 <Setter Property="FontFamily" Value="Bahnschrift"/>
-                <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}"/>
             </Style>
             <Style TargetType="Page">
                 <Setter Property="FontFamily" Value="Bahnschrift"/>
-                <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}"/>
             </Style>
         </ResourceDictionary>
     </Application.Resources>
