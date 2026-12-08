@@ -1,5 +1,4 @@
-﻿using BookStoreGUI.Models;
-using BookStoreGUI.Models.Entities;
+using BookStoreGUI.Models;
 using BookStoreGUI.Services;
 using BookStoreGUI.Services.Tables;
 using BookStoreGUI.Services.Themes;
@@ -7,7 +6,6 @@ using BookStoreGUI.ViewModels;
 using BookStoreGUI.Views;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Controls.Primitives;
 using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Threading;
@@ -21,6 +19,12 @@ namespace BookStoreGUI
         private AnalyticsWindow? _analyticsWindow;
         private readonly DispatcherTimer _clockTimer = new() { Interval = TimeSpan.FromSeconds(1) };
 
+        /// <summary>
+        /// Инициализирует главное окно, зависимости, обработчики событий и начальные данные.
+        /// </summary>
+        /// <summary>
+        /// Инициализирует главное окно, зависимости, обработчики событий и начальные данные.
+        /// </summary>
         public MainWindow(MainViewModel vm, INavigationService navigation, IPageService pages)
         {
             InitializeComponent();
@@ -58,14 +62,23 @@ namespace BookStoreGUI
             Closing += (_, _) => navigation.ShowLogin();
         }
 
+        /// <summary>
+        /// Обновляет отображение текущих даты и времени.
+        /// </summary>
         private void UpdateClock()
         {
             if (CurrentTimeText != null)
                 CurrentTimeText.Text = DateTime.Now.ToString("dd.MM.yyyy  HH:mm:ss");
         }
 
+        /// <summary>
+        /// Обновляет графики аналитики в потоке интерфейса.
+        /// </summary>
         private void OnThemeChanged() => dgData.Items.Refresh();
 
+        /// <summary>
+        /// Применяет назначенные пользователем сочетания клавиш к командам приложения.
+        /// </summary>
         private void ApplyHotkeys(MainViewModel vm)
         {
             InputBindings.Clear();
@@ -89,7 +102,21 @@ namespace BookStoreGUI
                 InputBindings.Add(new KeyBinding(cmd, gesture));
             }
         }
+        /// <summary>
+        /// Обрабатывает нажатия клавиш окна; клавиша Esc вызывает обработчик закрытия страницы.
+        /// </summary>
+        private void Window_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Escape)
+            {
+                Close_Click(sender, new RoutedEventArgs());
+                e.Handled = true;
+            }
+        }
 
+        /// <summary>
+        /// Преобразует текстовое описание сочетания клавиш в объект KeyGesture.
+        /// </summary>
         private static bool TryParseGesture(string text, out KeyGesture gesture)
         {
             try
@@ -105,18 +132,30 @@ namespace BookStoreGUI
             }
         }
 
+        /// <summary>
+        /// Показывает сообщение об ошибке загрузки данных.
+        /// </summary>
         private void OnLoadDataFailed(object? sender, EventArgs e)
             => MessageBox.Show($"Ошибка вывода таблиц", "Ошибка подключения", MessageBoxButton.OK, MessageBoxImage.Error);
 
+        /// <summary>
+        /// Показывает сообщение об отсутствии соединения с базой данных.
+        /// </summary>
         private void OnConnectionFailed(object? sender, EventArgs e)
             => MessageBox.Show("Нет соединения с БД", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
 
+        /// <summary>
+        /// Выбирает таблицу, соответствующую нажатому пункту меню.
+        /// </summary>
         private void MenuItem_Click(object sender, RoutedEventArgs e)
         {
             if (sender is MenuItem { DataContext: TableInfo selectedTable } && DataContext is MainViewModel vm)
                 vm.SelectedTable = selectedTable;
         }        
 
+        /// <summary>
+        /// Открывает окно аналитики или активирует уже открытое окно.
+        /// </summary>
         private void OpenAnalytics_Click(object sender, RoutedEventArgs e)
         {
             if (_analyticsWindow != null)
@@ -130,6 +169,9 @@ namespace BookStoreGUI
             AnalyticsMenuItem.IsEnabled = false;
         }
 
+        /// <summary>
+        /// Обрабатывает закрытие окна аналитики и восстанавливает доступность пункта меню.
+        /// </summary>
         private void AnalyticsWindow_Closed(object? sender, EventArgs e)
         {
             if (_analyticsWindow != null)
@@ -139,12 +181,18 @@ namespace BookStoreGUI
             AnalyticsMenuItem.IsEnabled = true;
         }
 
+        /// <summary>
+        /// Передаёт выбранные строки таблицы в модель представления.
+        /// </summary>
         private void dgData_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (DataContext is MainViewModel vm)
                 vm.SelectedRows = dgData.SelectedItems.OfType<System.Data.DataRowView>().ToList();
         }
 
+        /// <summary>
+        /// Настраивает автоматически создаваемые столбцы таблицы.
+        /// </summary>
         private void dgData_AutoGeneratingColumn(object sender, DataGridAutoGeneratingColumnEventArgs e)
         {
             if (e.PropertyName == "RowError" || e.PropertyName == "HasErrors")
@@ -160,6 +208,9 @@ namespace BookStoreGUI
             e.Column.IsReadOnly = false;
         }
 
+        /// <summary>
+        /// Разрешает редактирование таблицы с учётом режима редактирования и ключевых столбцов.
+        /// </summary>
         private void dgData_BeginningEdit(object sender, DataGridBeginningEditEventArgs e)
         {
             if (DataContext is not MainViewModel vm || !vm.IsEditMode)
@@ -176,6 +227,9 @@ namespace BookStoreGUI
             }
         }
 
+        /// <summary>
+        /// Устанавливает признак выделения для строк, которые нужно подсветить.
+        /// </summary>
         private void dgData_LoadingRow(object sender, DataGridRowEventArgs e)
         {
             if (DataContext is not MainViewModel vm) return;
@@ -193,6 +247,9 @@ namespace BookStoreGUI
             }
         }
 
+        /// <summary>
+        /// Открывает выбранную страницу в контейнере навигации.
+        /// </summary>
         private void OpenPage_Click(object sender, RoutedEventArgs e)
         {
             if (sender is not FrameworkElement el) return;
@@ -202,6 +259,9 @@ namespace BookStoreGUI
             _pages.Open(name, fmPage);
         }
 
+        /// <summary>
+        /// Закрывает открытую страницу или завершает приложение, если страница не открыта.
+        /// </summary>
         private void Close_Click(object sender, RoutedEventArgs e)
         {
             if (fmPage.Content != null)
@@ -212,12 +272,18 @@ namespace BookStoreGUI
             else Close();
         }
 
+        /// <summary>
+        /// Завершает редактирование текущей ячейки и строки таблицы.
+        /// </summary>
         private void Save_Click(object sender, RoutedEventArgs e)
         {
             dgData.CommitEdit(DataGridEditingUnit.Cell, true);
             dgData.CommitEdit(DataGridEditingUnit.Row, true);
         }
 
+        /// <summary>
+        /// Передаёт текст SQL-редактора в модель представления при изменении текста.
+        /// </summary>
         private void rtbRawSql_TextChanged(object sender, TextChangedEventArgs e)
         {
             if (DataContext is MainViewModel vm)
@@ -228,6 +294,9 @@ namespace BookStoreGUI
 
         }
 
+        /// <summary>
+        /// Очищает SQL-редактор, включает его отображение и устанавливает на него фокус.
+        /// </summary>
         private void OpenRequest_Click(object sender, RoutedEventArgs e)
         {
             rtbRawSql.Document = new FlowDocument(new Paragraph());
@@ -239,6 +308,9 @@ namespace BookStoreGUI
             rtbRawSql.Focus();
         }
 
+        /// <summary>
+        /// Загружает в SQL-редактор запрос для подсчёта книг по авторам.
+        /// </summary>
         private void InputRequestAuthors_Click(object sender, RoutedEventArgs e)
         {
             string queries = "SELECT a.first_name, a.last_name, a.middle_name, COUNT(*) AS Количество \r\n" +
@@ -252,6 +324,9 @@ namespace BookStoreGUI
                 vm.IsSqlEditorVisible = true;
         }
 
+        /// <summary>
+        /// Загружает в SQL-редактор запрос для вычисления средней суммы заказов.
+        /// </summary>
         private void InputRequestAvgPrice_Click(object sender, RoutedEventArgs e)
         {
             string queries = "SELECT AVG(o.quantity * c.sale_price) AS Ср_Сумма\r\n" +
@@ -263,6 +338,9 @@ namespace BookStoreGUI
                 vm.IsSqlEditorVisible = true;
         }
 
+        /// <summary>
+        /// Загружает в SQL-редактор запрос для поиска авторов по окончанию отчества.
+        /// </summary>
         private void InputRequestWomans_Click(object sender, RoutedEventArgs e)
         {
             string queries = "SELECT *\r\n" +
@@ -274,7 +352,9 @@ namespace BookStoreGUI
                 vm.IsSqlEditorVisible = true;
         }
 
-
+        /// <summary>
+        /// Открывает окно настроек.
+        /// </summary>
         private void OpenSettings_Click(object sender, RoutedEventArgs e)
         {
             var win = new SettingsWindow { Owner = this };
@@ -285,6 +365,9 @@ namespace BookStoreGUI
             }
         }
 
+        /// <summary>
+        /// Открывает окно смены пароля.
+        /// </summary>
         private void ChangePassword_Click(object sender, RoutedEventArgs e)
         {
             _navigation.ShowChangePassword();

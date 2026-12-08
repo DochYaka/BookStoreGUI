@@ -34,7 +34,6 @@ namespace BookStoreGUI.ViewModels
         public ObservableCollection<TableInfo> ReferenceTables { get; } = new();
         public ObservableCollection<TableInfo> OtherTables { get; } = new();
 
-        // Информация о пользователе для верхней панели.
         public string CurrentUserLogin => string.IsNullOrWhiteSpace(_session.Login)
             ? "Неизвестный пользователь"
             : _session.Login;
@@ -43,19 +42,14 @@ namespace BookStoreGUI.ViewModels
 
         [ObservableProperty] private DataView? _tableData;
 
-        // Рабочая область скрыта, пока пользователь не выберет таблицу
-        // или не выполнит SQL-запрос.
         [ObservableProperty]
         [NotifyPropertyChangedFor(nameof(IsWorkspaceVisible))]
         private bool _isDataGridVisible;
 
-        // SQL-редактор показывается только после выбора конструктора/запроса.
         [ObservableProperty]
         [NotifyPropertyChangedFor(nameof(IsWorkspaceVisible))]
         private bool _isSqlEditorVisible;
 
-        // Вкладки вывода показываются, когда пользователь выбрал таблицу
-        // или открыл SQL-редактор/конструктор запроса.
         public bool IsWorkspaceVisible => IsDataGridVisible || IsSqlEditorVisible;
 
         [ObservableProperty] private TableInfo? _selectedTable;
@@ -257,13 +251,9 @@ namespace BookStoreGUI.ViewModels
         {
             if (TableData?.Table == null || !IsEditMode || _loadedTable == null) return;
 
-            // Добавляем пустую строку. Значения по умолчанию применяются
-            // отдельно по кнопке «Значения по умолчанию».
             DataRow newRow = TableData.Table.NewRow();
             TableData.Table.Rows.Add(newRow);
 
-            // Выбираем созданную строку в модели, чтобы пользователь мог
-            // сразу применить к ней значения по умолчанию.
             var newRowView = TableData.Cast<DataRowView>()
                 .FirstOrDefault(rowView => ReferenceEquals(rowView.Row, newRow));
             if (newRowView != null)

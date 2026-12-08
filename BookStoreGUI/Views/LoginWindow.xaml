@@ -66,11 +66,29 @@
                     </Border>
 
                     <ToggleButton x:Name="toggleShow"
-                        Content="eye"
                         Width="40" Height="40" Margin="3"
+                        Padding="7"
+                        Background="#80FFFFFF" BorderBrush="Transparent" BorderThickness="1"
                         VerticalContentAlignment="Center" HorizontalContentAlignment="Center"
                         ToolTip="Показать/скрыть пароль"
-                        Checked="ToggleShow_Checked" Unchecked="ToggleShow_Unchecked"/>
+                        Checked="ToggleShow_Checked" Unchecked="ToggleShow_Unchecked"
+                        MouseEnter="toggleShow_MouseEnter" MouseLeave="toggleShow_MouseLeave">
+                        <ToggleButton.Template>
+                            <ControlTemplate TargetType="ToggleButton">
+                                <Border Background="{TemplateBinding Background}"
+                                        BorderBrush="{TemplateBinding BorderBrush}"
+                                        BorderThickness="{TemplateBinding BorderThickness}"
+                                        CornerRadius="5"
+                                        Padding="{TemplateBinding Padding}">
+                                    <ContentPresenter HorizontalAlignment="Center"
+                                                      VerticalAlignment="Center"/>
+                                </Border>
+                            </ControlTemplate>
+                        </ToggleButton.Template>
+                        <Image x:Name="eyeIcon"
+                               Source="/Images/akar-icons--eye-closed.png"
+                               Stretch="Uniform" />
+                    </ToggleButton>
                 </WrapPanel>
             </StackPanel>
 

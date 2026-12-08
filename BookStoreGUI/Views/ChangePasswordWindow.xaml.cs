@@ -1,4 +1,4 @@
-﻿using BookStore.Auth.Models.Interfaces;
+using BookStore.Auth.Models.Interfaces;
 using BookStoreGUI.ViewModels;
 using System.Windows;
 using System.Windows.Controls;
@@ -9,6 +9,12 @@ namespace BookStoreGUI
     {
         private readonly ChangePasswordViewModel _vm;
 
+        /// <summary>
+        /// Инициализирует окно смены пароля и подписывается на события модели представления.
+        /// </summary>
+        /// <summary>
+        /// Инициализирует окно смены пароля и подписывается на события модели представления.
+        /// </summary>
         public ChangePasswordWindow(ChangePasswordViewModel vm)
         {
             InitializeComponent();
@@ -26,6 +32,9 @@ namespace BookStoreGUI
             };
         }
 
+        /// <summary>
+        /// Синхронизирует пароль с моделью представления и видимым полем пароля.
+        /// </summary>
         private void PasswordBox_PasswordChanged(object sender, RoutedEventArgs e)
         {
             if (DataContext is not ChangePasswordViewModel vm) return;

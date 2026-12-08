@@ -1,4 +1,4 @@
-﻿using BookStoreGUI.Models;
+using BookStoreGUI.Models;
 using BookStoreGUI.Services;
 using BookStoreGUI.Services.Themes;
 using System.Collections.ObjectModel;
@@ -16,6 +16,12 @@ namespace BookStoreGUI
         private readonly bool _initialDark;
         private readonly bool _initialCompact;
 
+        /// <summary>
+        /// Загружает настройки приложения и подготавливает элементы управления окна настроек.
+        /// </summary>
+        /// <summary>
+        /// Загружает текущие настройки и заполняет элементы управления окна.
+        /// </summary>
         public SettingsWindow()
         {
             InitializeComponent();
@@ -36,6 +42,9 @@ namespace BookStoreGUI
         }
 
         // === Захват комбинации ===
+        /// <summary>
+        /// Записывает нажатое сочетание клавиш в поле настройки горячей клавиши.
+        /// </summary>
         private void HotkeyTextBox_PreviewKeyDown(object sender, KeyEventArgs e)
         {
             if (sender is not TextBox tb) return;
@@ -69,18 +78,27 @@ namespace BookStoreGUI
             e.Handled = true;
         }
 
+        /// <summary>
+        /// Выделяет весь текст поля горячей клавиши при получении фокуса.
+        /// </summary>
         private void HotkeyTextBox_GotFocus(object sender, RoutedEventArgs e)
         {
             if (sender is TextBox tb)
                 tb.SelectAll();
         }
 
+        /// <summary>
+        /// Очищает назначенное сочетание клавиш.
+        /// </summary>
         private void ClearHotkey_Click(object sender, RoutedEventArgs e)
         {
             if (sender is Button { DataContext: HotkeySetting s })
                 s.Gesture = "";
         }
 
+        /// <summary>
+        /// Восстанавливает список горячих клавиш по умолчанию.
+        /// </summary>
         private void ResetHotkeys_Click(object sender, RoutedEventArgs e)
         {
             _hotkeys.Clear();
@@ -89,6 +107,9 @@ namespace BookStoreGUI
         }
 
         // === Сохранение ===
+        /// <summary>
+        /// Проверяет и сохраняет настройки, а затем применяет изменения темы и плотности интерфейса.
+        /// </summary>
         private void btnSave_Click(object sender, RoutedEventArgs e)
         {
             var errors = ValidateHotkeys(_hotkeys);
@@ -118,12 +139,18 @@ namespace BookStoreGUI
             Close();
         }
 
+        /// <summary>
+        /// Отменяет изменения настроек и закрывает окно.
+        /// </summary>
         private void Cancel_Click(object sender, RoutedEventArgs e)
         {
             DialogResult = false;
             Close();
         }
 
+        /// <summary>
+        /// Проверяет горячие клавиши на дублирование и запрещённое сочетание Alt+F4.
+        /// </summary>
         private static List<string> ValidateHotkeys(IEnumerable<HotkeySetting> hotkeys)
         {
             var errors = new List<string>();

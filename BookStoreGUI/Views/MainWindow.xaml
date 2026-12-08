@@ -10,7 +10,7 @@
         Title="Книжный магазин" Height="650" Width="1000"
         FontFamily="{DynamicResource AppFontFamily}"
         WindowStartupLocation="CenterScreen" ResizeMode="NoResize"
-        Background="{DynamicResource MainBackground}">
+        Background="{DynamicResource MainBackground}" KeyDown="Window_KeyDown">
 
     <Window.Resources>
         <BooleanToVisibilityConverter x:Key="BoolToVis"/>
@@ -194,7 +194,6 @@
                 <RowDefinition Height="33"/>
             </Grid.RowDefinitions>
 
-            <!-- Верхняя строка: текущий пользователь, роль и дата/время -->
             <Grid Grid.Row="0" Margin="8,0,8,0">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
