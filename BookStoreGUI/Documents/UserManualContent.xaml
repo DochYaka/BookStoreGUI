@@ -30,6 +30,12 @@
         <Style x:Key="Numbered" TargetType="Paragraph">
             <Setter Property="Margin" Value="20,0,0,5"/>
         </Style>
+        <Style x:Key="Caption" TargetType="Paragraph">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Foreground" Value="Gray"/>
+            <Setter Property="TextAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,5,0,15"/>
+        </Style>
     </FlowDocument.Resources>
 
     <!-- 1. Вход -->
@@ -45,6 +51,16 @@
     </Paragraph>
     <Paragraph Style="{StaticResource Body}">При успешном входе открывается главное окно. Если логин или пароль неверны либо база данных недоступна, выводится сообщение об ошибке, и вход можно повторить.</Paragraph>
 
+    <!-- Рисунок 13 – Окно входа -->
+    <BlockUIContainer>
+        <Image Stretch="Uniform"
+               MaxWidth="700"
+               HorizontalAlignment="Center"
+               RenderOptions.BitmapScalingMode="HighQuality"
+               Source="pack://application:,,,/Images/Documents/login.png"/>
+    </BlockUIContainer>
+    <Paragraph Style="{StaticResource Caption}">Рисунок 1 – Окно входа</Paragraph>
+
     <!-- 2. Главное окно -->
     <Paragraph Style="{StaticResource H1}">2 Главное окно</Paragraph>
     <Paragraph Style="{StaticResource Body}">Главное окно состоит из следующих областей:</Paragraph>
@@ -54,9 +70,29 @@
     <Paragraph Style="{StaticResource Item}">• Поле SQL-запроса и кнопка его выполнения.</Paragraph>
     <Paragraph Style="{StaticResource Item}">• Главное меню, из которого открываются дополнительные страницы, например «Аналитика».</Paragraph>
 
+    <!-- Рисунок 14 – Главное окно -->
+    <BlockUIContainer>
+        <Image Stretch="Uniform"
+               MaxWidth="700"
+               HorizontalAlignment="Center"
+               RenderOptions.BitmapScalingMode="HighQuality"
+               Source="pack://application:,,,/Images/Documents/main.png"/>
+    </BlockUIContainer>
+    <Paragraph Style="{StaticResource Caption}">Рисунок 2 – Главное окно</Paragraph>
+
     <!-- 3. Просмотр таблиц -->
     <Paragraph Style="{StaticResource H1}">3 Просмотр таблиц</Paragraph>
     <Paragraph Style="{StaticResource Body}">Выберите таблицу в списке слева: её данные появятся на вкладке DataOutput. Для скорости загружаются первые 1000 строк. Столбцы можно сортировать щелчком по заголовку.</Paragraph>
+
+    <!-- Рисунок 15 – Выбор таблицы -->
+    <BlockUIContainer>
+        <Image Stretch="Uniform"
+               MaxWidth="700"
+               HorizontalAlignment="Center"
+               RenderOptions.BitmapScalingMode="HighQuality"
+               Source="pack://application:,,,/Images/Documents/table.png"/>
+    </BlockUIContainer>
+    <Paragraph Style="{StaticResource Caption}">Рисунок 3 – Выбор таблицы</Paragraph>
 
     <!-- 4. Поиск -->
     <Paragraph Style="{StaticResource H1}">4 Поиск</Paragraph>
@@ -69,6 +105,16 @@
     <Paragraph Style="{StaticResource Numbered}">
         <Bold>3.</Bold> Если название какой-либо таблицы содержит введённый текст, программа открывает первую подходящую таблицу.
     </Paragraph>
+
+    <!-- Рисунок 16 – Поиск -->
+    <BlockUIContainer>
+        <Image Stretch="Uniform"
+               MaxWidth="700"
+               HorizontalAlignment="Center"
+               RenderOptions.BitmapScalingMode="HighQuality"
+               Source="pack://application:,,,/Images/Documents/search.png"/>
+    </BlockUIContainer>
+    <Paragraph Style="{StaticResource Caption}">Рисунок 4 – Поиск</Paragraph>
 
     <!-- 5. SQL -->
     <Paragraph Style="{StaticResource H1}">5 SQL-запросы</Paragraph>
@@ -83,9 +129,39 @@
     </Paragraph>
     <Paragraph Style="{StaticResource Body}">Если запрос пустой или содержит ошибку, откроется вкладка Messages с описанием причины. В режиме редактирования выполнение запросов недоступно.</Paragraph>
 
+    <!-- Рисунок 17 – Пустой запрос -->
+    <BlockUIContainer>
+        <Image Stretch="Uniform"
+               MaxWidth="700"
+               HorizontalAlignment="Center"
+               RenderOptions.BitmapScalingMode="HighQuality"
+               Source="pack://application:,,,/Images/Documents/sql_empty.png"/>
+    </BlockUIContainer>
+    <Paragraph Style="{StaticResource Caption}">Рисунок 5 – Пустой запрос</Paragraph>
+
+    <!-- Рисунок 18 – Корректный запрос -->
+    <BlockUIContainer>
+        <Image Stretch="Uniform"
+               MaxWidth="700"
+               HorizontalAlignment="Center"
+               RenderOptions.BitmapScalingMode="HighQuality"
+               Source="pack://application:,,,/Images/Documents/sql_ok.png"/>
+    </BlockUIContainer>
+    <Paragraph Style="{StaticResource Caption}">Рисунок 6 – Корректный запрос</Paragraph>
+
     <!-- 6. Экспорт -->
     <Paragraph Style="{StaticResource H1}">6 Экспорт в Excel</Paragraph>
     <Paragraph Style="{StaticResource Body}">Выберите таблицу и нажмите кнопку экспорта. Файл Excel с данными сохраняется в папку «Загрузки», его имя начинается с названия таблицы. Если таблица не выбрана, программа предложит сделать это сначала.</Paragraph>
+
+    <!-- Рисунок 19 – Экспорт таблиц -->
+    <BlockUIContainer>
+        <Image Stretch="Uniform"
+               MaxWidth="700"
+               HorizontalAlignment="Center"
+               RenderOptions.BitmapScalingMode="HighQuality"
+               Source="pack://application:,,,/Images/Documents/export.png"/>
+    </BlockUIContainer>
+    <Paragraph Style="{StaticResource Caption}">Рисунок 7 – Экспорт таблиц</Paragraph>
 
     <!-- 7. Изменение данных -->
     <Paragraph Style="{StaticResource H1}">7 Изменение данных</Paragraph>
@@ -104,6 +180,16 @@
         <Bold>3.</Bold> Нажмите кнопку сохранения.
     </Paragraph>
 
+    <!-- Рисунок 20 – Добавление строки -->
+    <BlockUIContainer>
+        <Image Stretch="Uniform"
+               MaxWidth="700"
+               HorizontalAlignment="Center"
+               RenderOptions.BitmapScalingMode="HighQuality"
+               Source="pack://application:,,,/Images/Documents/add_row.png"/>
+    </BlockUIContainer>
+    <Paragraph Style="{StaticResource Caption}">Рисунок 8 – Добавление строки</Paragraph>
+
     <Paragraph Style="{StaticResource H2}">7.3 Изменение записи</Paragraph>
     <Paragraph Style="{StaticResource Body}">Измените значение в нужной ячейке (двойной щелчок или клавиша F2), завершите ввод клавишей Enter и нажмите кнопку сохранения. Поля первичного ключа (например, id) менять нельзя. Изменённые строки сохраняются вместе, одной операцией: при ошибке не сохраняется ни одна.</Paragraph>
 
@@ -114,6 +200,16 @@
     <Paragraph Style="{StaticResource Item}">• числовые поля содержат числа, а поля дат – даты;</Paragraph>
     <Paragraph Style="{StaticResource Item}">• цена закупки и цена продажи больше 0, количество не меньше 0, год издания не меньше 868.</Paragraph>
     <Paragraph Style="{StaticResource Body}">Если выйти из режима редактирования при несохранённых изменениях, программа спросит, отменить ли их.</Paragraph>
+
+    <!-- Рисунок 21 – Вывод ошибки -->
+    <BlockUIContainer>
+        <Image Stretch="Uniform"
+               MaxWidth="700"
+               HorizontalAlignment="Center"
+               RenderOptions.BitmapScalingMode="HighQuality"
+               Source="pack://application:,,,/Images/Documents/error.png"/>
+    </BlockUIContainer>
+    <Paragraph Style="{StaticResource Caption}">Рисунок 9 – Вывод ошибки</Paragraph>
 
     <Paragraph Style="{StaticResource H2}">7.5 Удаление записи</Paragraph>
     <Paragraph Style="{StaticResource Numbered}">
@@ -127,6 +223,16 @@
     </Paragraph>
     <Paragraph Style="{StaticResource Body}">Связанные записи в других таблицах удаляются каскадом. Действие необратимо, поэтому по умолчанию в окне выбрана кнопка «Нет».</Paragraph>
 
+    <!-- Рисунок 22 – Удаление строки -->
+    <BlockUIContainer>
+        <Image Stretch="Uniform"
+               MaxWidth="700"
+               HorizontalAlignment="Center"
+               RenderOptions.BitmapScalingMode="HighQuality"
+               Source="pack://application:,,,/Images/Documents/delete_row.png"/>
+    </BlockUIContainer>
+    <Paragraph Style="{StaticResource Caption}">Рисунок 10 – Удаление строки</Paragraph>
+
     <!-- 8. Аналитика -->
     <Paragraph Style="{StaticResource H1}">8 Аналитика продаж</Paragraph>
     <Paragraph Style="{StaticResource Body}">Откройте пункт «Аналитика» в главном меню. Вверху страницы указывается период: по умолчанию выбран весь диапазон дат заказов, границы можно изменить. Страница показывает:</Paragraph>
@@ -135,6 +241,16 @@
     <Paragraph Style="{StaticResource Item}">• топ-10 книг по выручке;</Paragraph>
     <Paragraph Style="{StaticResource Item}">• выручку по типам клиентов с долей в процентах.</Paragraph>
     <Paragraph Style="{StaticResource Body}">Кнопка «Обновить» перечитывает данные из базы (результаты запросов кэшируются на 5 минут). Если дата начала периода позже даты окончания, выводится сообщение об ошибке. Чтобы закрыть страницу, воспользуйтесь командой закрытия в главном меню.</Paragraph>
+
+    <!-- Рисунок 23 – Раздел «Аналитика» -->
+    <BlockUIContainer>
+        <Image Stretch="Uniform"
+               MaxWidth="700"
+               HorizontalAlignment="Center"
+               RenderOptions.BitmapScalingMode="HighQuality"
+               Source="pack://application:,,,/Images/Documents/analytics.png"/>
+    </BlockUIContainer>
+    <Paragraph Style="{StaticResource Caption}">Рисунок 11 – Раздел «Аналитика»</Paragraph>
 
     <!-- 9. Ошибки -->
     <Paragraph Style="{StaticResource H1}">9 Сообщения об ошибках</Paragraph>

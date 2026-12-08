@@ -16,6 +16,17 @@
     <None Remove="Images\akar-icons--eye-open.png" />
     <None Remove="Images\bx--power-off.png" />
     <None Remove="Images\DarkThemeBooks.jpg" />
+    <None Remove="Images\Documents\add_row.png" />
+    <None Remove="Images\Documents\analytics.png" />
+    <None Remove="Images\Documents\delete_row.png" />
+    <None Remove="Images\Documents\error.png" />
+    <None Remove="Images\Documents\export.png" />
+    <None Remove="Images\Documents\login.png" />
+    <None Remove="Images\Documents\main.png" />
+    <None Remove="Images\Documents\search.png" />
+    <None Remove="Images\Documents\sql_empty.png" />
+    <None Remove="Images\Documents\sql_ok.png" />
+    <None Remove="Images\Documents\table.png" />
     <None Remove="Images\LightThemeBooks.jpg" />
     <None Remove="Images\LockIcon.png" />
     <None Remove="Images\LogWinBack.jpg" />
@@ -61,8 +72,17 @@
   <ItemGroup>
     <Resource Include="Images\akar-icons--eye-closed.png" />
     <Resource Include="Images\akar-icons--eye-open.png" />
-    <Resource Include="Images\DarkThemeBooks.jpg" />
-    <Resource Include="Images\LightThemeBooks.jpg" />
+    <Resource Include="Images\Documents\add_row.png" />
+    <Resource Include="Images\Documents\analytics.png" />
+    <Resource Include="Images\Documents\delete_row.png" />
+    <Resource Include="Images\Documents\error.png" />
+    <Resource Include="Images\Documents\export.png" />
+    <Resource Include="Images\Documents\login.png" />
+    <Resource Include="Images\Documents\main.png" />
+    <Resource Include="Images\Documents\search.png" />
+    <Resource Include="Images\Documents\sql_empty.png" />
+    <Resource Include="Images\Documents\sql_ok.png" />
+    <Resource Include="Images\Documents\table.png" />
     <Resource Include="Images\LockIcon.png" />
     <Resource Include="Images\LogWinBack.jpg" />
     <Resource Include="Images\MainWinBack.jpg" />

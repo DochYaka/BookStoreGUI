@@ -31,10 +31,15 @@
     <sys:Double x:Key="MenuHeight">25</sys:Double>
 
     <!-- ===================== Базовые / окно ===================== -->
-    <SolidColorBrush x:Key="MainBackground" Color="#FF222121"/>
+    <LinearGradientBrush x:Key="MainBackground" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#FF2A2A2A" Offset="0"/>
+        <GradientStop Color="#FF1E1E1E" Offset="0.5"/>
+        <GradientStop Color="#FF151515" Offset="1"/>
+    </LinearGradientBrush>
     <SolidColorBrush x:Key="PanelBackground" Color="#FF454141"/>
     <SolidColorBrush x:Key="WindowText" Color="White"/>
     <SolidColorBrush x:Key="SplitterBackground" Color="#FF454141"/>
+    <SolidColorBrush x:Key="SplitterLineColor" Color="#FF454141"/>
     <SolidColorBrush x:Key="SqlEditorBackground" Color="#FF222121"/>
     <SolidColorBrush x:Key="TopBarBackground" Color="Black"/>
 
