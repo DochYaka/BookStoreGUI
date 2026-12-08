@@ -12,9 +12,6 @@ namespace BookStoreGUI
         /// <summary>
         /// Инициализирует окно смены пароля и подписывается на события модели представления.
         /// </summary>
-        /// <summary>
-        /// Инициализирует окно смены пароля и подписывается на события модели представления.
-        /// </summary>
         public ChangePasswordWindow(ChangePasswordViewModel vm)
         {
             InitializeComponent();

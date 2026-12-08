@@ -84,10 +84,16 @@ namespace BookStoreGUI.ViewModels
 
         private List<string> _primaryKey = new();
 
+        /// <summary>
+        /// Проверяет, является ли указанный столбец частью первичного ключа текущей таблицы.
+        /// </summary>
         public bool IsKeyColumn(string columnName) => _primaryKey.Contains(columnName);
 
         public ObservableCollection<HotkeySetting> Hotkeys { get; } = new();
 
+        /// <summary>
+        /// Инициализирует модель представления и сохраняет необходимые сервисы для работы с таблицами и данными.
+        /// </summary>
         public MainViewModel(
             ITableCatalogRepository catalog,
             ITableDataRepository data,
@@ -106,9 +112,18 @@ namespace BookStoreGUI.ViewModels
             _search = search;
         }
 
+        /// <summary>
+        /// Загружает доступные таблицы и сохранённые настройки горячих клавиш.
+        /// </summary>
         public void Initialize()
         {
+            /// <summary>
+            /// Загружает разрешённые пользователю таблицы и распределяет их по категориям.
+            /// </summary>
             LoadTables();
+            /// <summary>
+            /// Обновляет коллекцию горячих клавиш данными из указанного источника.
+            /// </summary>
             LoadHotkeys(AppSettings.Load().Hotkeys);
         }
 
@@ -119,6 +134,9 @@ namespace BookStoreGUI.ViewModels
                 Hotkeys.Add(new HotkeySetting { Action = h.Action, Gesture = h.Gesture });
         }
 
+        /// <summary>
+        /// Восстанавливает горячие клавиши по умолчанию.
+        /// </summary>
         [RelayCommand]
         private void ResetHotkeys()
         {
@@ -139,10 +157,16 @@ namespace BookStoreGUI.ViewModels
             }
             catch (Exception ex)
             {
+                /// <summary>
+                /// Формирует сообщение об ошибке, переключает интерфейс на вкладку сообщений и сообщает об ошибках подключения.
+                /// </summary>
                 HandleError(ex);
             }
         }
 
+        /// <summary>
+        /// Обрабатывает выбор таблицы, обновляя состояние интерфейса и загружая данные.
+        /// </summary>
         partial void OnSelectedTableChanged(TableInfo? value)
         {
             if (value == null) return;
@@ -150,6 +174,9 @@ namespace BookStoreGUI.ViewModels
             IsDataGridVisible = true;
             IsEditMode = false;
             HighlightedRows = null;
+            /// <summary>
+            /// Загружает данные выбранной таблицы и отображает их в представлении.
+            /// </summary>
             LoadTable(value);
         }
 
@@ -169,11 +196,17 @@ namespace BookStoreGUI.ViewModels
             }
         }
 
+        /// <summary>
+        /// Выполняет введённый SQL-запрос и отображает результат либо сообщение об ошибке.
+        /// </summary>
         [RelayCommand(CanExecute = nameof(CanRun))]
         private void Run()
         {
             if (string.IsNullOrWhiteSpace(RawSql))
             {
+                /// <summary>
+                /// Устанавливает текст сообщения и признак наличия ошибки для отображения пользователю.
+                /// </summary>
                 ShowMessage("Запрос пустой.", isError: true);
                 SelectedTabIndex = 1;
                 return;
@@ -196,8 +229,14 @@ namespace BookStoreGUI.ViewModels
             }
         }
 
+        /// <summary>
+        /// Определяет, разрешено ли выполнять SQL-запрос в текущем состоянии модели представления.
+        /// </summary>
         private bool CanRun() => !IsEditMode;
 
+        /// <summary>
+        /// Включает или выключает режим редактирования таблицы с проверкой первичного ключа и несохранённых изменений.
+        /// </summary>
         [RelayCommand]
         private void ToggleEdit()
         {
@@ -223,6 +262,9 @@ namespace BookStoreGUI.ViewModels
                         return;
                     }
 
+                    /// <summary>
+                    /// Разрешает редактирование столбцов загруженной таблицы.
+                    /// </summary>
                     EnableEditing();
                     IsEditMode = true;
 
@@ -246,6 +288,9 @@ namespace BookStoreGUI.ViewModels
             if (_loadedTable != null) LoadTable(_loadedTable);
         }
 
+        /// <summary>
+        /// Добавляет пустую строку в текущую таблицу и делает её выбранной.
+        /// </summary>
         [RelayCommand]
         private void AddNewRow()
         {
@@ -260,6 +305,9 @@ namespace BookStoreGUI.ViewModels
                 SelectedRows = new List<DataRowView> { newRowView };
         }
 
+        /// <summary>
+        /// Применяет значения по умолчанию к выбранным добавленным строкам.
+        /// </summary>
         [RelayCommand(CanExecute = nameof(IsEditMode))]
         private void ApplyDefaultValues()
         {
@@ -307,6 +355,9 @@ namespace BookStoreGUI.ViewModels
             }
         }
 
+        /// <summary>
+        /// Проверяет и сохраняет добавленные и изменённые строки текущей таблицы.
+        /// </summary>
         [RelayCommand(CanExecute = nameof(IsEditMode))]
         private void SaveChanges()
         {
@@ -352,6 +403,9 @@ namespace BookStoreGUI.ViewModels
             }
         }
 
+        /// <summary>
+        /// Запрашивает подтверждение и удаляет выбранные строки из текущей таблицы.
+        /// </summary>
         [RelayCommand(CanExecute = nameof(IsEditMode))]
         private void DeleteRows()
         {
@@ -405,6 +459,9 @@ namespace BookStoreGUI.ViewModels
                 col.ReadOnly = false;
         }
 
+        /// <summary>
+        /// Экспортирует отображаемые данные в файл.
+        /// </summary>
         [RelayCommand]
         private void Export()
         {
@@ -427,6 +484,9 @@ namespace BookStoreGUI.ViewModels
             }
         }
 
+        /// <summary>
+        /// Ищет совпадения по введённой строке и обновляет подсветку найденных данных.
+        /// </summary>
         [RelayCommand]
         private void Search()
         {
@@ -464,6 +524,9 @@ namespace BookStoreGUI.ViewModels
                 ConnectionFailed?.Invoke(this, EventArgs.Empty);
         }
 
+        /// <summary>
+        /// Преобразует исключение в понятное пользователю сообщение, включая сведения об ошибках PostgreSQL.
+        /// </summary>
         private static string FormatError(Exception ex)
         {
             var pg = ex as PostgresException ?? ex.InnerException as PostgresException;

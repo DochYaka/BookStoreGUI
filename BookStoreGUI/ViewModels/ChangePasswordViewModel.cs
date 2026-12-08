@@ -1,4 +1,4 @@
-﻿using BookStore.Auth.Models.Interfaces;
+using BookStore.Auth.Models.Interfaces;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
@@ -18,9 +18,15 @@ namespace BookStoreGUI.ViewModels
         public event EventHandler<string>? ErrorOccurred;
         public event EventHandler? Succeeded;
 
+        /// <summary>
+        /// Инициализирует модель представления смены пароля и сохраняет сервис смены пароля.
+        /// </summary>
         public ChangePasswordViewModel(IChangePasswordService service)
             => _service = service;
 
+        /// <summary>
+        /// Проверяет состояние выполнения, запрашивает смену пароля у сервиса и сообщает об успехе или ошибке.
+        /// </summary>
         [RelayCommand]
         private async Task ChangePasswordAsync()
         {

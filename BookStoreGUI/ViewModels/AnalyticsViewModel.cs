@@ -1,4 +1,4 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using BookStoreGUI.Models.Interfaces;
 using BookStoreGUI.Services;
@@ -55,12 +55,18 @@ namespace BookStoreGUI.ViewModels
         private readonly IAnalyticsService _analytics;
         private readonly IDialogService _dialogs;
 
+        /// <summary>
+        /// Инициализирует модель представления аналитики и сохраняет сервисы получения данных и отображения диалогов.
+        /// </summary>
         public AnalyticsViewModel(IAnalyticsService analytics, IDialogService dialogs)
         {
             _analytics = analytics;
             _dialogs = dialogs;
         }
 
+        /// <summary>
+        /// Определяет начальный диапазон дат по данным базы и загружает аналитические показатели.
+        /// </summary>
         [RelayCommand]
         private async Task InitializeAsync()
         {
@@ -89,12 +95,24 @@ namespace BookStoreGUI.ViewModels
                 _suspend = false;
             }
 
+            /// <summary>
+            /// Загружает аналитические показатели за выбранный период и обновляет сводки и графики.
+            /// </summary>
             await LoadAsync();
         }
 
+        /// <summary>
+        /// Запускает обновление аналитики при изменении начальной даты периода.
+        /// </summary>
         partial void OnDateFromChanged(DateTime? value) => _ = LoadAsync();
+        /// <summary>
+        /// Запускает обновление аналитики при изменении конечной даты периода.
+        /// </summary>
         partial void OnDateToChanged(DateTime? value) => _ = LoadAsync();
 
+        /// <summary>
+        /// Очищает кэш аналитических данных и запускает повторную загрузку.
+        /// </summary>
         [RelayCommand]
         private void Refresh()
         {
@@ -147,6 +165,9 @@ namespace BookStoreGUI.ViewModels
                 Profit = Rub(Dec(k[2]));
                 IsEmpty = orders == 0;
 
+                /// <summary>
+                /// Заполняет коллекцию строк диаграммы и рассчитывает процентные значения для каждого элемента.
+                /// </summary>
                 Fill(ByMonth,
                     monthsT.Result.Rows.Cast<DataRow>().TakeLast(12)
                         .Select(r => (ToDate(r[0]).ToString("MM.yyyy"), Dbl(r[1]))).ToList(),
@@ -191,6 +212,9 @@ namespace BookStoreGUI.ViewModels
             }
         }
 
+        /// <summary>
+        /// Перестраивает графики на основе текущих данных с учётом актуальной темы оформления.
+        /// </summary>
         public void RefreshPlots()
         {
             var plotColors = CurrentPlotColors();
@@ -245,6 +269,9 @@ namespace BookStoreGUI.ViewModels
             }
         }
 
+        /// <summary>
+        /// Экспортирует текущие аналитические показатели и сводки в Excel.
+        /// </summary>
         [RelayCommand]
         private void Export()
         {
@@ -272,13 +299,31 @@ namespace BookStoreGUI.ViewModels
                 _dialogs.Error($"Ошибка при экспорте: {ex.Message}");
             }
         }
+        /// <summary>
+        /// Форматирует денежное значение в рублях с русскими разделителями разрядов.
+        /// </summary>
         private static string Rub(decimal v) => v.ToString("N0", Ru) + " ₽";
 
+        /// <summary>
+        /// Преобразует значение базы данных в decimal, возвращая ноль для null и DBNull.
+        /// </summary>
         private static decimal Dec(object? v) => v == null || v == DBNull.Value ? 0m : Convert.ToDecimal(v);
+        /// <summary>
+        /// Преобразует значение базы данных в double, возвращая ноль для null и DBNull.
+        /// </summary>
         private static double Dbl(object? v) => v == null || v == DBNull.Value ? 0d : Convert.ToDouble(v);
+        /// <summary>
+        /// Преобразует значение базы данных в long, возвращая ноль для null и DBNull.
+        /// </summary>
         private static long Lng(object? v) => v == null || v == DBNull.Value ? 0L : Convert.ToInt64(v);
+        /// <summary>
+        /// Преобразует значение даты из базы данных в DateTime.
+        /// </summary>
         private static DateTime ToDate(object v) => v is DateOnly d ? d.ToDateTime(TimeOnly.MinValue) : Convert.ToDateTime(v);
 
+        /// <summary>
+        /// Преобразует исключение в сообщение об ошибке для аналитического раздела.
+        /// </summary>
         private static string FormatError(Exception ex)
         {
             if (ex is PostgresException pg)
@@ -288,6 +333,9 @@ namespace BookStoreGUI.ViewModels
             return $"Ошибка: {ex.Message}";
         }
 
+        /// <summary>
+        /// Получает цвет из ресурсов приложения и преобразует его в цвет OxyPlot, используя запасной цвет при отсутствии ресурса.
+        /// </summary>
         private static OxyColor ResolveOxy(string key, OxyColor fallback)
         {
             if (Application.Current?.TryFindResource(key) is SolidColorBrush b)
@@ -295,6 +343,9 @@ namespace BookStoreGUI.ViewModels
             return fallback;
         }
 
+        /// <summary>
+        /// Создаёт набор цветов графиков на основе текущих ресурсов интерфейса.
+        /// </summary>
         private static PlotColors CurrentPlotColors() => new(
             Text: ResolveOxy("WindowText", OxyColors.White),
             Grid: ResolveOxy("DataGridRowBorder", OxyColor.Parse("#33FFFFFF")),

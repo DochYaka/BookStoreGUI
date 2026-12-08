@@ -1,4 +1,5 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+﻿
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using BookStoreGUI.Services;
 using BookStore.Auth.Sevices;
@@ -21,6 +22,12 @@ namespace BookStoreGUI.ViewModels
 
         private readonly AuthService _authService;
 
+        /// <summary>
+        /// Инициализирует модель представления авторизации
+        /// и запускает предварительную проверку подключения к базе данных.
+        /// </summary>
+        /// <param name="authService">Сервис проверки учетных данных пользователя.</param>
+        /// <param name="warmupService">Сервис предварительной подготовки подключения к базе данных.</param>
         public LoginViewModel(AuthService authService, DatabaseWarmupService warmupService)
         {
             _authService = authService;
@@ -28,6 +35,10 @@ namespace BookStoreGUI.ViewModels
             _ = warmupService.WarmupAsync();
         }
 
+        /// <summary>
+        /// Выполняет авторизацию пользователя и вызывает соответствующее событие
+        /// в зависимости от результата входа или возникшей ошибки.
+        /// </summary>
         [RelayCommand]
         private async Task LoginAsync()
         {
