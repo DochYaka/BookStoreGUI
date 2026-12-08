@@ -1,4 +1,4 @@
-﻿using BookStore.Auth.Models.Interfaces;
+using BookStore.Auth.Models.Interfaces;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using BookStoreGUI.Models;
@@ -79,6 +79,7 @@ namespace BookStoreGUI.ViewModels
         [NotifyCanExecuteChangedFor(nameof(RunCommand))]
         [NotifyCanExecuteChangedFor(nameof(SaveChangesCommand))]
         [NotifyCanExecuteChangedFor(nameof(DeleteRowsCommand))]
+        [NotifyCanExecuteChangedFor(nameof(ApplyDefaultValuesCommand))]
         private bool _isEditMode;
 
         public bool IsReadOnlyMode => !IsEditMode;
@@ -256,24 +257,64 @@ namespace BookStoreGUI.ViewModels
         {
             if (TableData?.Table == null || !IsEditMode || _loadedTable == null) return;
 
+            // Добавляем пустую строку. Значения по умолчанию применяются
+            // отдельно по кнопке «Значения по умолчанию».
             DataRow newRow = TableData.Table.NewRow();
+            TableData.Table.Rows.Add(newRow);
+
+            // Выбираем созданную строку в модели, чтобы пользователь мог
+            // сразу применить к ней значения по умолчанию.
+            var newRowView = TableData.Cast<DataRowView>()
+                .FirstOrDefault(rowView => ReferenceEquals(rowView.Row, newRow));
+            if (newRowView != null)
+                SelectedRows = new List<DataRowView> { newRowView };
+        }
+
+        [RelayCommand(CanExecute = nameof(IsEditMode))]
+        private void ApplyDefaultValues()
+        {
+            if (!IsEditMode || TableData?.Table == null || _loadedTable == null)
+                return;
+
+            var rowsToFill = SelectedRows
+                .Where(rowView => rowView.Row.RowState == DataRowState.Added)
+                .Select(rowView => rowView.Row)
+                .Distinct()
+                .ToList();
+
+            if (rowsToFill.Count == 0)
+            {
+                ShowMessage("Выберите добавленную строку, чтобы применить значения по умолчанию.", isError: false);
+                SelectedTabIndex = 1;
+                return;
+            }
 
             try
             {
                 var defaults = _catalog.GetValues(_loadedTable.Name);
+                int appliedCount = 0;
 
-                foreach (var kvp in defaults)
+                foreach (DataRow row in rowsToFill)
                 {
-                    if (TableData.Table.Columns.Contains(kvp.Key))
-                        newRow[kvp.Key] = kvp.Value;
+                    foreach (var kvp in defaults)
+                    {
+                        if (TableData.Table.Columns.Contains(kvp.Key) &&
+                            !IsKeyColumn(kvp.Key) &&
+                            !TableData.Table.Columns[kvp.Key]!.ReadOnly)
+                        {
+                            row[kvp.Key] = kvp.Value ?? DBNull.Value;
+                            appliedCount++;
+                        }
+                    }
                 }
+
+                ShowMessage($"Значения по умолчанию применены. Заполнено полей: {appliedCount}.", isError: false);
+                SelectedTabIndex = 1;
             }
             catch (Exception ex)
             {
-                Debug.WriteLine($"Ошибка загрузки значений по умолчанию: {ex.Message}");
+                HandleError(ex);
             }
-
-            TableData.Table.Rows.Add(newRow);
         }
 
         [RelayCommand(CanExecute = nameof(IsEditMode))]
