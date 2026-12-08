@@ -35,6 +35,16 @@ namespace BookStoreGUI.ViewModels
 
         [ObservableProperty] private DataView? _tableData;
 
+        [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(IsWorkspaceVisible))]
+        private bool _isDataGridVisible;
+
+        [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(IsWorkspaceVisible))]
+        private bool _isSqlEditorVisible;
+
+        public bool IsWorkspaceVisible => IsDataGridVisible || IsSqlEditorVisible;
+
         [ObservableProperty] private TableInfo? _selectedTable;
 
         [ObservableProperty] private string _rawSql = string.Empty;
@@ -129,6 +139,7 @@ namespace BookStoreGUI.ViewModels
         {
             if (value == null) return;
 
+            IsDataGridVisible = true;
             IsEditMode = false;
             HighlightedRows = null;
             LoadTable(value);
@@ -166,6 +177,7 @@ namespace BookStoreGUI.ViewModels
                 var dt = _data.ExecuteRawSql(RawSql);
                 TableData = dt.DefaultView;
                 _loadedTable = null;
+                IsDataGridVisible = true;
 
                 ShowMessage($"Выполнено успешно.\nСтрок: {dt.Rows.Count}\nСтолбцов: {dt.Columns.Count}\nВремя: {sw.ElapsedMilliseconds} мс", isError: false);
                 SelectedTabIndex = 0;

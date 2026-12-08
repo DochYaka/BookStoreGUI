@@ -147,23 +147,15 @@ namespace BookStoreGUI
             e.Column.IsReadOnly = false;
         }
 
-        private void dgData_BeginningEdit(
-            object sender,
-            DataGridBeginningEditEventArgs e)
+        private void dgData_BeginningEdit(object sender, DataGridBeginningEditEventArgs e)
         {
-            if (DataContext is not MainViewModel vm)
+            if (DataContext is not MainViewModel vm || !vm.IsEditMode)
             {
                 e.Cancel = true;
                 return;
             }
 
-            if (!vm.IsEditMode)
-            {
-                e.Cancel = true;
-                return;
-            }
-
-            if (e.Column is System.Windows.Controls.DataGridBoundColumn column
+            if (e.Column is DataGridBoundColumn column
                 && column.Binding is System.Windows.Data.Binding binding
                 && vm.IsKeyColumn(binding.Path.Path))
             {
@@ -221,15 +213,17 @@ namespace BookStoreGUI
                 vm.RawSql = textRange.Text.Trim();
             }
 
-            if (string.IsNullOrWhiteSpace(new TextRange(rtbRawSql.Document.ContentStart, rtbRawSql.Document.ContentEnd).Text))
-                SqlEditorBorder.Visibility = Visibility.Collapsed;
         }
 
         private void OpenRequest_Click(object sender, RoutedEventArgs e)
         {
-            string queries = "";
-
-            rtbRawSql.Document = new FlowDocument(new Paragraph(new Run(queries)));
+            rtbRawSql.Document = new FlowDocument(new Paragraph());
+            if (DataContext is MainViewModel vm)
+            {
+                vm.RawSql = string.Empty;
+                vm.IsSqlEditorVisible = true;
+            }
+            rtbRawSql.Focus();
         }
 
         private void InputRequestAuthors_Click(object sender, RoutedEventArgs e)
@@ -241,7 +235,8 @@ namespace BookStoreGUI
                 "GROUP BY (a.first_name, a.last_name, a.middle_name)\r\nORDER BY Количество DESC;";
 
             rtbRawSql.Document = new FlowDocument(new Paragraph(new Run(queries)));
-            SqlEditorBorder.Visibility = Visibility.Visible;
+            if (DataContext is MainViewModel vm)
+                vm.IsSqlEditorVisible = true;
         }
 
         private void InputRequestAvgPrice_Click(object sender, RoutedEventArgs e)
@@ -251,7 +246,8 @@ namespace BookStoreGUI
                 "JOIN copy c ON o.copy_id = c.id;";
 
             rtbRawSql.Document = new FlowDocument(new Paragraph(new Run(queries)));
-            SqlEditorBorder.Visibility = Visibility.Visible;
+            if (DataContext is MainViewModel vm)
+                vm.IsSqlEditorVisible = true;
         }
 
         private void InputRequestWomans_Click(object sender, RoutedEventArgs e)
@@ -261,7 +257,8 @@ namespace BookStoreGUI
                 "WHERE a.middle_name LIKE '%а' OR a.middle_name LIKE '%я';";
 
             rtbRawSql.Document = new FlowDocument(new Paragraph(new Run(queries)));
-            SqlEditorBorder.Visibility = Visibility.Visible;
+            if (DataContext is MainViewModel vm)
+                vm.IsSqlEditorVisible = true;
         }
 
 

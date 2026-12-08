@@ -30,10 +30,12 @@
 
         <GridSplitter Grid.Row="2" Height="6"
             HorizontalAlignment="Stretch" VerticalAlignment="Center"
-            ResizeDirection="Rows" ResizeBehavior="PreviousAndNext"
+            ResizeDirection="Rows" ResizeBehavior="PreviousAndNext" Visibility="{Binding IsWorkspaceVisible, Converter={StaticResource BoolToVis}}"
             Background="{DynamicResource SplitterBackground}" Cursor="SizeNS"/>
 
-        <Border x:Name="SqlEditorBorder" Grid.Row="1" Background="{DynamicResource SqlEditorBackground}" Visibility="Collapsed">
+        <Border x:Name="SqlEditorBorder" Grid.Row="1"
+                Background="{DynamicResource SqlEditorBackground}"
+                Visibility="{Binding IsSqlEditorVisible, Converter={StaticResource BoolToVis}}">
             <RichTextBox x:Name="rtbRawSql"
             Style="{DynamicResource SqlRichTextBox}" FontFamily="Consolas"
             AcceptsReturn="True" VerticalScrollBarVisibility="Auto"
@@ -48,6 +50,7 @@
         </Border>
 
         <TabControl x:Name="tcOutput" Grid.Row="3"
+            Visibility="{Binding IsWorkspaceVisible, Converter={StaticResource BoolToVis}}"
             Style="{DynamicResource MainTabControl}">
 
             <TabItem Header="DataOutput">
@@ -107,7 +110,7 @@
                                 FontSize="{DynamicResource FontSizeH3}"/>
 
                         <Grid>
-                            <TextBox Visibility="Visible" Width="220" Height="25" BorderThickness="0.5"
+                            <TextBox Visibility="Visible" Width="100" Height="25" BorderThickness="0.5"
                                      Background="Transparent" Foreground="{DynamicResource WindowText}"
                                      Margin="2" Padding="3" HorizontalAlignment="Left"
                                      TextAlignment="Left" VerticalAlignment="Center"
@@ -134,9 +137,10 @@
                         </Button>
                     </StackPanel>
 
-                    <DataGrid Grid.Row="1" x:Name="dgData" Margin="5" AutoGenerateColumns="True"
+                    <DataGrid Grid.Row="1" x:Name="dgData" Margin="5,5,0,0" AutoGenerateColumns="True"
+                        Visibility="{Binding IsDataGridVisible, Converter={StaticResource BoolToVis}}"
                         FontSize="{DynamicResource FontSizeSmall}"
-                        HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                        HorizontalAlignment="Left" VerticalAlignment="Top"
                         IsReadOnly="{Binding IsReadOnlyMode}"
                         Style="{DynamicResource MainDataGrid}"
                         AutoGeneratingColumn="dgData_AutoGeneratingColumn" ItemsSource="{Binding TableData}"
