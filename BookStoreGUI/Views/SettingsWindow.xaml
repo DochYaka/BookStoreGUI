@@ -2,8 +2,9 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:conv="clr-namespace:BookStoreGUI.Converters"
-        Title="Настройки" Height="460" Width="480"
+        Title="Настройки" Height="520" Width="480"
         WindowStartupLocation="CenterScreen" ResizeMode="NoResize"
+        FontSize="{DynamicResource FontSizeBody}"
         Background="{DynamicResource MainBackground}">
     <Window.Resources>
         <conv:HotkeyActionNameConverter x:Key="HotkeyActionName"/>
@@ -23,7 +24,41 @@
                               FontSize="{DynamicResource FontSizeBody}" Margin="0,0,0,12"/>
                     <CheckBox x:Name="chkCompact" Content="Компактный интерфейс"
                               Foreground="{DynamicResource WindowText}"
-                              FontSize="{DynamicResource FontSizeBody}" Margin="0,0,0,12"/>
+                              FontSize="{DynamicResource FontSizeBody}" Margin="0,0,0,4"/>
+
+                    <TextBlock Text="Размер шрифта:"
+                               Foreground="{DynamicResource WindowText}"
+                               FontSize="{DynamicResource FontSizeBody}"
+                               Margin="0,16,0,6"/>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Grid.Column="0" Text="A" FontSize="11"
+                                   Foreground="{DynamicResource WindowText}"
+                                   VerticalAlignment="Center"/>
+
+                        <Slider x:Name="sldFontScale" Grid.Column="1"
+                                Minimum="0.8" Maximum="1.6"
+                                TickFrequency="0.1" IsSnapToTickEnabled="True"
+                                ValueChanged="sldFontScale_ValueChanged"
+                                Margin="8,0"/>
+
+                        <TextBlock Grid.Column="2" Text="A" FontSize="18"
+                                   Foreground="{DynamicResource WindowText}"
+                                   VerticalAlignment="Center"/>
+
+                        <TextBlock Grid.Column="3" x:Name="lblFontScale"
+                                   Text="{Binding ElementName=sldFontScale, Path=Value, StringFormat={}{0:0.0}×}"
+                                   Foreground="{DynamicResource WindowText}"
+                                   FontSize="{DynamicResource FontSizeSmall}"
+                                   VerticalAlignment="Center" Margin="8,0,0,0" MinWidth="38"/>
+                    </Grid>
                 </StackPanel>
             </TabItem>
 

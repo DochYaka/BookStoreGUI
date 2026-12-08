@@ -8,10 +8,7 @@
     <Thickness x:Key="DataGridHeaderPadding">2</Thickness>
     <Thickness x:Key="MenuItemPadding">4,1</Thickness>
     <Thickness x:Key="TabItemPadding">6,0</Thickness>
-    <sys:Double x:Key="ToolbarButtonSize">22</sys:Double>
     <Thickness x:Key="ToolbarButtonMargin">1</Thickness>
     <Thickness x:Key="ToolbarMargin">2,0,0,0</Thickness>
-    <sys:Double x:Key="MenuHeight">21</sys:Double>
-    <sys:Double x:Key="HeaderHeight">39</sys:Double>
-
+    
 </ResourceDictionary>

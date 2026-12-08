@@ -9,6 +9,7 @@
         d:DataContext="{d:DesignInstance Type=vm:MainViewModel}"
         Title="Книжный магазин" Height="650" Width="1000"
         FontFamily="{DynamicResource AppFontFamily}"
+        FontSize="{DynamicResource FontSizeBody}"
         WindowStartupLocation="CenterScreen" ResizeMode="NoResize"
         Background="{DynamicResource MainBackground}" KeyDown="Window_KeyDown">
 
@@ -214,8 +215,6 @@
                 <TextBlock x:Name="CurrentTimeText" Grid.Column="1" Margin="12,0,12,0"
                            Foreground="{DynamicResource WindowText}" VerticalAlignment="Center"
                            FontSize="{DynamicResource FontSizeSmall}"/>
-
-
             </Grid>
 
             <Menu Grid.Row="1" Height="{DynamicResource MenuHeight}">
@@ -247,7 +246,6 @@
                     <MenuItem Header="Средняя цена заказов" Click="InputRequestAvgPrice_Click" Style="{StaticResource SubMenuItem}"/>
                     <MenuItem Header="Авторы женского пола" Click="InputRequestWomans_Click" Style="{StaticResource SubMenuItem}"/>
                     <MenuItem Header="Конструктор запросов" Click="OpenRequest_Click" Style="{StaticResource SubMenuItem}"/>
-                    
                 </MenuItem>
 
                 <MenuItem Header="Аналитика" Tag="Аналитика" Name="AnalyticsMenuItem" Click="OpenAnalytics_Click"/>

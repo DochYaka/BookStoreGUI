@@ -61,8 +61,6 @@
   <ItemGroup>
     <Resource Include="Images\akar-icons--eye-closed.png" />
     <Resource Include="Images\akar-icons--eye-open.png" />
-    <Resource Include="Images\DarkThemeBooks.jpg" />
-    <Resource Include="Images\LightThemeBooks.jpg" />
     <Resource Include="Images\LockIcon.png" />
     <Resource Include="Images\LogWinBack.jpg" />
     <Resource Include="Images\MainWinBack.jpg" />

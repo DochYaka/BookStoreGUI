@@ -9,6 +9,8 @@ namespace BookStoreGUI.Services.Themes
         public bool IsDarkTheme { get; set; } = true;
         public bool IsCompact { get; set; } = false;
 
+        public double FontScale { get; set; } = 1.0;
+
         public List<HotkeySetting> Hotkeys { get; set; } = new();
 
         private static readonly string FilePath = "settings.json";
@@ -43,6 +45,7 @@ namespace BookStoreGUI.Services.Themes
             {
                 return new AppSettings { Hotkeys = DefaultHotkeys() };
             }
+
         }
 
         public void Save()
