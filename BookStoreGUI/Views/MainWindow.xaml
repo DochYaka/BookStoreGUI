@@ -33,11 +33,11 @@
             ResizeDirection="Rows" ResizeBehavior="PreviousAndNext"
             Background="{DynamicResource SplitterBackground}" Cursor="SizeNS"/>
 
-        <Border Grid.Row="1" Background="{DynamicResource SqlEditorBackground}">
+        <Border x:Name="SqlEditorBorder" Grid.Row="1" Background="{DynamicResource SqlEditorBackground}" Visibility="Collapsed">
             <RichTextBox x:Name="rtbRawSql"
-                    Style="{DynamicResource SqlRichTextBox}" FontFamily="Consolas"
-                    AcceptsReturn="True" VerticalScrollBarVisibility="Auto"
-                    TextChanged="rtbRawSql_TextChanged">
+            Style="{DynamicResource SqlRichTextBox}" FontFamily="Consolas"
+            AcceptsReturn="True" VerticalScrollBarVisibility="Auto"
+            TextChanged="rtbRawSql_TextChanged">
                 <RichTextBox.Resources>
                     <Style TargetType="Paragraph">
                         <Setter Property="LineHeight" Value="20"/>
@@ -107,7 +107,7 @@
                                 FontSize="{DynamicResource FontSizeH3}"/>
 
                         <Grid>
-                            <TextBox Visibility="Visible" Width="100" Height="25" BorderThickness="0.5"
+                            <TextBox Visibility="Visible" Width="220" Height="25" BorderThickness="0.5"
                                      Background="Transparent" Foreground="{DynamicResource WindowText}"
                                      Margin="2" Padding="3" HorizontalAlignment="Left"
                                      TextAlignment="Left" VerticalAlignment="Center"
@@ -134,9 +134,9 @@
                         </Button>
                     </StackPanel>
 
-                    <DataGrid Grid.Row="1" x:Name="dgData" Margin="5,5,0,0" AutoGenerateColumns="True"
+                    <DataGrid Grid.Row="1" x:Name="dgData" Margin="5" AutoGenerateColumns="True"
                         FontSize="{DynamicResource FontSizeSmall}"
-                        HorizontalAlignment="Left" VerticalAlignment="Top"
+                        HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
                         IsReadOnly="{Binding IsReadOnlyMode}"
                         Style="{DynamicResource MainDataGrid}"
                         AutoGeneratingColumn="dgData_AutoGeneratingColumn" ItemsSource="{Binding TableData}"
@@ -207,7 +207,11 @@
                 </MenuItem>
 
                 <MenuItem Header="Документы">
-                    <MenuItem Header="Запросы" Click="InputRequest_Click" Style="{StaticResource SubMenuItem}"/>
+                    <MenuItem Header="Авторы и кол-во книг" Click="InputRequestAuthors_Click" Style="{StaticResource SubMenuItem}"/>
+                    <MenuItem Header="Средняя цена заказов" Click="InputRequestAvgPrice_Click" Style="{StaticResource SubMenuItem}"/>
+                    <MenuItem Header="Авторы женского пола" Click="InputRequestWomans_Click" Style="{StaticResource SubMenuItem}"/>
+                    <MenuItem Header="Конструктор запросов" Click="OpenRequest_Click" Style="{StaticResource SubMenuItem}"/>
+                    
                 </MenuItem>
 
                 <MenuItem Header="Аналитика" Tag="Аналитика" Name="AnalyticsMenuItem" Click="OpenAnalytics_Click"/>

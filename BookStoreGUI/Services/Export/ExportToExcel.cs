@@ -2,7 +2,7 @@
 using System.Data;
 using System.IO;
 
-namespace BookStoreGUI.Services
+namespace BookStoreGUI.Services.Export
 {
     public static class ExportToExcel
     {

@@ -258,15 +258,34 @@
     </Style>
 
     <!-- ===================== DataGrid ===================== -->
+
     <Style x:Key="MainDataGrid" TargetType="DataGrid">
-        <Setter Property="RowHeight" Value="{DynamicResource DataGridRowHeight}"/>
-        <Setter Property="FontSize" Value="{DynamicResource DataGridFontSize}"/>
+        <Setter Property="RowHeight" Value="25"/>
+        <Setter Property="ColumnHeaderHeight" Value="29"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="FontFamily" Value="Segoe UI"/>
+
         <Setter Property="Foreground" Value="{StaticResource WindowText}"/>
-        <Setter Property="Background" Value="{StaticResource MainBackground}"/>
-        <Setter Property="RowBackground" Value="{StaticResource MainBackground}"/>
-        <Setter Property="AlternatingRowBackground" Value="{StaticResource AlternatingRowBackground}"/>
-        <Setter Property="GridLinesVisibility" Value="None"/>
-        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Background" Value="#FFFFFFFF"/>
+        <Setter Property="RowBackground" Value="#FFFFFFFF"/>
+        <Setter Property="AlternatingRowBackground"
+            Value="{StaticResource AlternatingRowBackground}"/>
+        <Setter Property="AlternationCount" Value="2"/>
+
+        <Setter Property="GridLinesVisibility" Value="All"/>
+        <Setter Property="HorizontalGridLinesBrush" Value="#FFD0D0D0"/>
+        <Setter Property="VerticalGridLinesBrush" Value="#FFD0D0D0"/>
+
+        <Setter Property="BorderBrush" Value="#FFAAAAAA"/>
+        <Setter Property="BorderThickness" Value="1"/>
+
+        <Setter Property="CanUserResizeColumns" Value="True"/>
+        <Setter Property="CanUserReorderColumns" Value="True"/>
+        <Setter Property="CanUserSortColumns" Value="True"/>
+
+        <Setter Property="HeadersVisibility" Value="All"/>
+        <Setter Property="RowHeaderWidth" Value="24"/>
+        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
     </Style>
 
     <Style x:Key="MainDataGridRowStyle" TargetType="DataGridRow">
@@ -278,16 +297,25 @@
         </Style.Triggers>
     </Style>
 
+
     <Style TargetType="DataGridCell">
-        <Setter Property="Padding" Value="{DynamicResource DataGridCellPadding}"/>
+        <Setter Property="Padding" Value="5,2"/>
         <Setter Property="Foreground" Value="{StaticResource WindowText}"/>
         <Setter Property="Background" Value="Transparent"/>
-        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="BorderBrush" Value="#FFD0D0D0"/>
+        <Setter Property="BorderThickness" Value="0,0,1,1"/>
         <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+
         <Style.Triggers>
             <Trigger Property="IsSelected" Value="True">
-                <Setter Property="Background" Value="{StaticResource DataGridSelectedBackground}"/>
-                <Setter Property="Foreground" Value="{StaticResource DataGridSelectedForeground}"/>
+                <Setter Property="Background" Value="#FFCCE5FF"/>
+                <Setter Property="Foreground" Value="#FF000000"/>
+            </Trigger>
+
+            <Trigger Property="IsEditing" Value="True">
+                <Setter Property="Background" Value="#FFFFFFCC"/>
+                <Setter Property="BorderBrush" Value="#FF0078D4"/>
+                <Setter Property="BorderThickness" Value="2"/>
             </Trigger>
         </Style.Triggers>
     </Style>
@@ -310,13 +338,19 @@
         </Style.Triggers>
     </Style>
 
+
     <Style TargetType="DataGridColumnHeader">
-        <Setter Property="Foreground" Value="{StaticResource DataGridHeaderForeground}"/>
-        <Setter Property="Background" Value="{StaticResource DataGridHeaderBackground}"/>
-        <Setter Property="Padding" Value="{DynamicResource DataGridHeaderPadding}"/>
-        <Setter Property="BorderThickness" Value="0,0,0,1"/>
-        <Setter Property="BorderBrush" Value="{StaticResource DataGridHeaderBorder}"/>
+        <Setter Property="Foreground" Value="#FF222222"/>
+        <Setter Property="Background" Value="#FFE5E5E5"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="Padding" Value="6,4"/>
+        <Setter Property="HorizontalContentAlignment" Value="Left"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="BorderBrush" Value="#FFB8B8B8"/>
+        <Setter Property="BorderThickness" Value="0,0,1,1"/>
     </Style>
+
 
     <!-- ===================== RichTextBox (SQL) ===================== -->
     <Style x:Key="SqlRichTextBox" TargetType="RichTextBox">

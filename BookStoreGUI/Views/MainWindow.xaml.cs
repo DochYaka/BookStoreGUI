@@ -1,4 +1,5 @@
 ﻿using BookStoreGUI.Models;
+using BookStoreGUI.Models.Entities;
 using BookStoreGUI.Services;
 using BookStoreGUI.Services.Tables;
 using BookStoreGUI.Services.Themes;
@@ -6,6 +7,7 @@ using BookStoreGUI.ViewModels;
 using BookStoreGUI.Views;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Documents;
 using System.Windows.Input;
 
@@ -145,14 +147,28 @@ namespace BookStoreGUI
             e.Column.IsReadOnly = false;
         }
 
-        private void dgData_BeginningEdit(object sender, DataGridBeginningEditEventArgs e)
+        private void dgData_BeginningEdit(
+            object sender,
+            DataGridBeginningEditEventArgs e)
         {
-            System.Diagnostics.Debug.WriteLine(
-                $"BeginningEdit: {e.Row.Item?.GetType().Name}, " +
-                $"state: {(e.Row.Item as System.Data.DataRowView)?.Row.RowState}");
-
-            if (e.Row.Item is System.Data.DataRowView rv && rv.Row.RowState is System.Data.DataRowState.Unchanged or System.Data.DataRowState.Modified)
+            if (DataContext is not MainViewModel vm)
+            {
                 e.Cancel = true;
+                return;
+            }
+
+            if (!vm.IsEditMode)
+            {
+                e.Cancel = true;
+                return;
+            }
+
+            if (e.Column is System.Windows.Controls.DataGridBoundColumn column
+                && column.Binding is System.Windows.Data.Binding binding
+                && vm.IsKeyColumn(binding.Path.Path))
+            {
+                e.Cancel = true;
+            }
         }
 
         private void dgData_LoadingRow(object sender, DataGridRowEventArgs e)
@@ -204,20 +220,50 @@ namespace BookStoreGUI
                 TextRange textRange = new TextRange(rtbRawSql.Document.ContentStart, rtbRawSql.Document.ContentEnd);
                 vm.RawSql = textRange.Text.Trim();
             }
+
+            if (string.IsNullOrWhiteSpace(new TextRange(rtbRawSql.Document.ContentStart, rtbRawSql.Document.ContentEnd).Text))
+                SqlEditorBorder.Visibility = Visibility.Collapsed;
         }
 
-        private void InputRequest_Click(object sender, RoutedEventArgs e)
+        private void OpenRequest_Click(object sender, RoutedEventArgs e)
         {
-            string queries =
-                "-- 1. Книги дороже 500 рублей\n" +
-                "SELECT name, year, sale_price FROM copy c\r\nJOIN book b ON c.book_id = b.id\r\n WHERE sale_price > 500 ORDER BY sale_price DESC;\n\n" +
-                "-- 2. Количество книг у каждого автора\n" +
-                "SELECT a.last_name, a.first_name, COUNT(ab.book_id) \r\nFROM author a \r\nLEFT JOIN author_book ab ON a.id = ab.author_id \r\nGROUP BY a.id, a.last_name, a.first_name \r\nORDER BY COUNT(ab.book_id) DESC;\r\n\n\n" +
-                "-- 3. Сумма продаж по клиентам\n" +
-                "SELECT p.name, COUNT(pb.book_id) \r\nFROM publisher  p\r\nLEFT JOIN publisher_book pb ON p.id = pb.publishing_house_id \r\nGROUP BY p.id, p.name \r\nORDER BY COUNT(pb.book_id) DESC;\r\n";
+            string queries = "";
 
             rtbRawSql.Document = new FlowDocument(new Paragraph(new Run(queries)));
         }
+
+        private void InputRequestAuthors_Click(object sender, RoutedEventArgs e)
+        {
+            string queries = "SELECT a.first_name, a.last_name, a.middle_name, COUNT(*) AS Количество \r\n" +
+                "FROM author a\r\n" +
+                "JOIN author_book ab ON a.id = ab.author_id\r\n" +
+                "JOIN book b ON b.id = ab.book_id\r\n" +
+                "GROUP BY (a.first_name, a.last_name, a.middle_name)\r\nORDER BY Количество DESC;";
+
+            rtbRawSql.Document = new FlowDocument(new Paragraph(new Run(queries)));
+            SqlEditorBorder.Visibility = Visibility.Visible;
+        }
+
+        private void InputRequestAvgPrice_Click(object sender, RoutedEventArgs e)
+        {
+            string queries = "SELECT AVG(o.quantity * c.sale_price) AS Ср_Сумма\r\n" +
+                "FROM orders o\r\n" +
+                "JOIN copy c ON o.copy_id = c.id;";
+
+            rtbRawSql.Document = new FlowDocument(new Paragraph(new Run(queries)));
+            SqlEditorBorder.Visibility = Visibility.Visible;
+        }
+
+        private void InputRequestWomans_Click(object sender, RoutedEventArgs e)
+        {
+            string queries = "SELECT *\r\n" +
+                "FROM author a\r\n" +
+                "WHERE a.middle_name LIKE '%а' OR a.middle_name LIKE '%я';";
+
+            rtbRawSql.Document = new FlowDocument(new Paragraph(new Run(queries)));
+            SqlEditorBorder.Visibility = Visibility.Visible;
+        }
+
 
         private void OpenSettings_Click(object sender, RoutedEventArgs e)
         {

@@ -238,6 +238,20 @@
         <Setter Property="AlternatingRowBackground" Value="{StaticResource AlternatingRowBackground}"/>
         <Setter Property="GridLinesVisibility" Value="None"/>
         <Setter Property="BorderThickness" Value="0"/>
+
+        <Setter Property="RowHeight" Value="25"/>
+        <Setter Property="ColumnHeaderHeight" Value="29"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="GridLinesVisibility" Value="All"/>
+        <Setter Property="HorizontalGridLinesBrush" Value="#FF555555"/>
+        <Setter Property="VerticalGridLinesBrush" Value="#FF555555"/>
+        <Setter Property="BorderBrush" Value="#FF666666"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="AlternationCount" Value="2"/>
+        <Setter Property="HeadersVisibility" Value="All"/>
+        <Setter Property="RowHeaderWidth" Value="24"/>
+        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+
     </Style>
 
     <Style x:Key="MainDataGridRowStyle" TargetType="DataGridRow">

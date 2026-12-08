@@ -2,7 +2,7 @@
 using System.IO;
 using System.Text;
 
-namespace BookStoreGUI.Services
+namespace BookStoreGUI.Services.Export
 {
     public class ExportToCSV
     {
