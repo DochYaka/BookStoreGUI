@@ -66,7 +66,7 @@
     <SolidColorBrush x:Key="TabItemBackground" Color="#FF1B1B1B"/>
     <SolidColorBrush x:Key="TabItemForeground" Color="White"/>
 
-    <!-- ===================== Карточки / заголовки ===================== -->
+    <!-- ===================== Карточки / заголовки (аналитика — не масштабируется) ===================== -->
     <SolidColorBrush x:Key="CardBackground" Color="#FF2D2D2D"/>
     <SolidColorBrush x:Key="CardLabelForeground" Color="#FFB0B0B0"/>
     <SolidColorBrush x:Key="CardValueForeground" Color="White"/>
@@ -431,7 +431,7 @@
         <Setter Property="Margin" Value="0,0,0,8"/>
     </Style>
 
-    <!-- ===================== Логин-панель ===================== -->
+    <!-- ===================== Логин-панель (литералы — не масштабируется) ===================== -->
     <Style x:Key="LoginPanelStyle" TargetType="Border">
         <Setter Property="CornerRadius" Value="10"/>
         <Setter Property="BorderThickness" Value="2.5"/>
